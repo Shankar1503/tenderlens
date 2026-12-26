@@ -1,0 +1,12 @@
+# Priority score, 0 to 100: which tenders to look at first. It is not a probability.
+# score = 100 * (rules weight * rule part + anomaly weight * anomaly part) / sum of weights
+
+[weights]
+rules = 0.7
+anomaly = 0.3
+
+[rules]
+full_marks = 6      # total severity of the flags that gives the full rule part
+
+[anomaly]
+starts_at = 0.9     # only the most unusual 10% of tenders add points

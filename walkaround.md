@@ -106,6 +106,32 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 - *What bug did your tests find?* A rule crashed when nothing was flagged. The real data hid it, because every rule flags something there.
 - *How accurate are the rules?* I cannot say, because there are no true labels. A flag is a reason to look, not a finding.
 
+## Models (`ml/src/tenderlens_ml/models/`)
+**What it does:** estimates the chance of a single bid, finds unusual tenders, finds similar titles, and combines rules and anomalies into a priority score.
+
+**Why it exists:** rules catch what I thought of. The anomaly model can catch odd combinations that I did not.
+
+**How to run it:** the three commands at the end of `docs/model-card.md`.
+
+**Files to know**
+- `features/publication.py` builds features from facts known on publication day.
+- `models/single_bid.py` holds the three candidate models, and `models/train.py` compares them.
+- `evaluate/metrics.py` holds the metrics and their intervals. `evaluate/explain.py` holds the SHAP values.
+- `models/anomaly.py`, `models/similar.py` and `models/run_unsupervised.py` do the parts without labels.
+- `rules/score.toml` holds the weights of the priority score.
+
+**Real example:** in the test year, 10.4% of tenders got a single bid. Among the 5% that the model ranked highest, 18.8% did. That is better than chance, but most of them still got more bids.
+
+**Interview questions**
+- *How good is the model?* Weak. ROC-AUC is 0.61, where 0.5 is guessing. I report that and keep it out of the priority score.
+- *What is data leakage, and how did you prevent it?* It is using facts that were not known yet. I left out the bidding window, because deadlines are often extended later. Tests change later facts and check that the features stay the same.
+- *Why split by time?* The model will be used on future tenders. A random split would let it learn from the future.
+- *Why PR-AUC and not accuracy?* Only 1 in 10 tenders is a single bid. Always answering "no" is 90% accurate and useless.
+- *Why did you choose LightGBM?* Its gain over logistic regression had an interval above zero on the validation year. That was my rule before I looked at the test year.
+- *What does a SHAP value tell you?* How far a feature moved this prediction. It does not say what caused the single bid.
+- *Why resample whole notices for the intervals?* Lots of one notice are alike. Treating them as independent would make the intervals too narrow.
+- *How do you judge an anomaly model without labels?* Only with a sanity check. I add extreme tenders and see whether it finds them: 52% in the top 5%, where chance gives 5%.
+
 ## Checks
 **What they do:** pre-commit runs quick checks before each commit. GitHub Actions runs every check on a clean Linux machine, with a real MongoDB.
 

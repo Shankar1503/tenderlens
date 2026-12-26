@@ -1,0 +1,64 @@
+{
+  "assam": {
+    "sanity_check": {
+      "made_up_anomalies": 300,
+      "found_in_top_5pct": 0.52,
+      "expected_by_chance": 0.05,
+      "roc_auc": 0.947
+    },
+    "score_quantiles": {
+      "p50": 0.0,
+      "p90": 35.0,
+      "p95": 35.0,
+      "p99": 58.3,
+      "p100": 99.3
+    },
+    "score_above_zero": 11727,
+    "evidence_below_half": 437,
+    "top_100_kept": {
+      "rules weight -20%": 63,
+      "anomaly weight -20%": 94,
+      "R1 severity -20%": 94,
+      "R2 severity -20%": 86,
+      "R3 severity -20%": 97,
+      "R4 severity -20%": 93,
+      "R7 severity -20%": 95,
+      "rules weight +20%": 95,
+      "anomaly weight +20%": 65,
+      "R1 severity +20%": 63,
+      "R2 severity +20%": 92,
+      "R3 severity +20%": 96,
+      "R4 severity +20%": 98,
+      "R7 severity +20%": 99
+    }
+  },
+  "hp_health": {
+    "sanity_check": {
+      "made_up_anomalies": 300,
+      "found_in_top_5pct": 0.187,
+      "expected_by_chance": 0.05,
+      "roc_auc": 0.909
+    },
+    "score_quantiles": {
+      "p50": 0.0,
+      "p90": 11.7,
+      "p95": 18.9,
+      "p99": 28.2,
+      "p100": 38.4
+    },
+    "score_above_zero": 550,
+    "evidence_below_half": 194,
+    "top_100_kept": {
+      "rules weight -20%": 99,
+      "anomaly weight -20%": 59,
+      "R4 severity -20%": 100,
+      "R6 severity -20%": 99,
+      "R7 severity -20%": 100,
+      "rules weight +20%": 59,
+      "anomaly weight +20%": 99,
+      "R4 severity +20%": 99,
+      "R6 severity +20%": 59,
+      "R7 severity +20%": 100
+    }
+  }
+}

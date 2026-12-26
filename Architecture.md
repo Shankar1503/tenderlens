@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 3. Boxes marked "planned" do not exist yet.
+Status: Phase 4. Boxes marked "planned" do not exist yet.
 
 ## System
 ```mermaid
@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 ## Data flow
-Built: loading, SQL analysis and rules. Models and scores are planned. Rule results are saved to `data/processed/` and go to MongoDB together with the scores.
+Built: everything up to the priority score. Flags, scores, predictions and similar titles are saved to `data/processed/`. Writing them to MongoDB is planned for Phase 5.
 ```mermaid
 flowchart LR
   raw[data/raw, unchanged] --> val[Validate and clean]
@@ -22,7 +22,8 @@ flowchart LR
   val --> model[Models]
   val --> db
   rules --> score[Priority score]
-  model --> score
+  model -->|anomaly only| score
+  model --> pred[Single-bid probability, kept separate]
   score --> db[(MongoDB)]
 ```
 
@@ -55,7 +56,7 @@ flowchart LR
 Errors are always `{ "error": { "code", "message" } }`.
 
 ## ML pipeline
-Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB), `analysis/` (SQL), `rules/` (flags and buyer rates). Models arrive in Phase 4.
+Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB), `analysis/` (SQL), `rules/` (flags and buyer rates). `features/publication.py` (features known at publication), `models/` (training, predictions, anomalies, similar titles), `evaluate/` (metrics and SHAP values), `rules/score.py` (priority score). Results: `docs/model-card.md`.
 
 ## Key decisions
 | Decision | Why | Rejected |
@@ -70,6 +71,11 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 | Rules return four answers | "Not assessed" keeps missing data apart from "clear" | True or false |
 | R5 disabled | No official threshold could be verified | Guessing ₹1 crore from the data |
 | Empirical Bayes for buyer rates | A buyer with three tenders cannot top the ranking | Raw rates with a minimum count |
+| Bidding window is not a model feature | Only the final deadline is known, and 22% of deadlines changed after publication | Using it and leaking later facts |
+| LightGBM for single bids | Clearly better than logistic regression on the validation year | Logistic regression, which is simpler |
+| Single-bid probability stays out of the priority score | The model is weak, and a prediction is not evidence | One combined score |
+| SHAP values from LightGBM | Same method, no extra package, and Windows blocks the `shap` package here | `shap` |
+| MLflow run logs in plain files | Needs no database or server. MLflow no longer updates this format, which is fine for local logs | A tracking server |
 | `ml/src/tenderlens_ml/` | Tests run against the installed package, not loose folders | Top-level `ml/ingest/` |
 | Python 3.14 | Signed build already installed, and Smart App Control allows it | uv's Python 3.12, which is unsigned and blocked |
 | TypeScript 6.0 | `typescript-eslint` does not support 7 yet | TypeScript 7 |
@@ -79,4 +85,4 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 
 **Frontend:** `react`, `react-dom`, `tailwindcss`, `vite`. Added by shadcn/ui: `shadcn` (base styles), `@base-ui/react` (accessible primitives), `class-variance-authority` and `cn` (class names), `lucide-react` (icons), `tw-animate-css` (animations), `@fontsource-variable/geist` (font). Dev: `vitest`, `jsdom` and Testing Library (tests), ESLint with the React hooks rules, `prettier`.
 
-**ML:** `pandas` (tables), `pandera` (checks on cleaned data), `pymongo` (writes to MongoDB), `duckdb` (SQL on tables in memory). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).
+**ML:** `pandas` (tables), `pandera` (checks on cleaned data), `pymongo` (writes to MongoDB), `duckdb` (SQL on tables in memory), `scikit-learn` (preparation, logistic regression, Isolation Forest, TF-IDF, metrics), `lightgbm` (boosted trees), `mlflow-skinny` (a log of each training run). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).

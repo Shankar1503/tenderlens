@@ -6,9 +6,12 @@ readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "duckdb>=2.0.1",
+    "lightgbm>=4.7.0",
+    "mlflow-skinny>=3.19.0",
     "pandas>=3.1.2",
     "pandera>=0.37.1",
     "pymongo>=4.20.3",
+    "scikit-learn>=1.10.0",
 ]
 
 [dependency-groups]
@@ -40,6 +43,10 @@ select = ["E", "F", "I", "B", "UP", "N", "SIM"]
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+
+[[tool.mypy.overrides]]  # these libraries ship no type information
+module = ["sklearn.*", "scipy.*", "joblib.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

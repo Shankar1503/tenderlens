@@ -4,7 +4,7 @@ TenderLens will help journalists, auditors and procurement analysts decide which
 
 A flag means "worth a human look". It is not evidence of wrongdoing.
 
-**Status:** Phase 3, analysis and rules. See the [data report](docs/data-report.md) and the [analysis](docs/analysis.md). There is no model or live site yet.
+**Status:** Phase 4, models. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
 
 ## Setup
 You need Node.js 24 and [uv](https://docs.astral.sh/uv/). MongoDB is needed to run the API, but not for the default tests.
@@ -44,6 +44,13 @@ uv run python -m tenderlens_ml.analysis.run
 uv run python -m tenderlens_ml.rules.run
 ```
 
+To train the models and calculate the scores, run the rules first, then run these in `ml/`:
+```sh
+uv run python -m tenderlens_ml.models.train --final
+uv run python -m tenderlens_ml.models.predict
+uv run python -m tenderlens_ml.models.run_unsupervised
+```
+
 To run the API, copy `.env.example` to `.env`, set `MONGODB_URI`, then run `npm run dev` in `backend/`.
 
 To turn on the commit checks, run this from the root:
@@ -60,6 +67,7 @@ uv run --project ml python -m pre_commit install
 ODbL is a share-alike licence: a public database derived from the Assam data may have to be offered under ODbL too. No data is included in this repository.
 
 ## Known limits
+- The single-bid model is weak: ROC-AUC 0.61 on the test year. It is not used in the priority score.
 - Assam bid counts are thin or missing for much of FY2021 to FY2023, and bidder names exist only for the 2022-23 files.
 - Himachal Pradesh has no list of losing bidders, and 88% of its tender values have no currency.
 - The two states are analysed separately and never compared as one market.
