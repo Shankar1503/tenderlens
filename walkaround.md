@@ -1,6 +1,6 @@
 # Walkaround
 
-A guided tour in simple English. It grows with each phase. Today it covers the skeleton and the data check. There are no rules or models yet.
+A guided tour in simple English. It grows with each phase. Today it covers the skeleton, the data check, and cleaning and loading. There are no rules or models yet.
 
 ## The big picture
 There are three parts. The **frontend** is what people see. The **backend** answers its requests. The **ML package** will prepare the data and compute flags and scores. The backend and ML package never call each other: they will share a database.
@@ -20,6 +20,7 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 **Files to know**
 - `src/app.ts` builds the app; `src/server.ts` starts it. Because they are separate, tests need no open port.
 - `src/core/config.ts` checks settings at startup and never prints their values.
+- `src/db/migrate.ts` creates the collections, rules and indexes. Each step runs only once.
 - `src/core/errors.ts` gives every error the same shape.
 
 **Interview questions**
@@ -51,6 +52,9 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 - `ingest/download.py` saves the raw files and records their SHA-256 in `data/manifest.json`.
 - `ingest/assam.py` turns 39,500 small web-page tables into one row per tender.
 - `ingest/hp_health.py` reads the Himachal Pradesh tables.
+- `validate/clean.py` fixes bad values and gives a reason for every row left out.
+- `validate/schemas.py` lists the rules that clean data must meet.
+- `ingest/load.py` writes the result to MongoDB. Add `--dry-run` to try it without a database.
 - `validate/profile.py` writes `docs/data-profile.json`, the source of the numbers in the data report.
 
 **Real example:** in some Assam files the column "Bidder Name" lists every bidder. In others it lists only the winner, because the tables come in a different order. Counting it made many tenders look as if they had one bid. "Submitted Date" appears only in the bidder table, so the code counts that instead. A test covers both orders.
@@ -58,6 +62,9 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 **Interview questions**
 - *Why Python as well as Node?* The strongest data libraries are in Python. The API does not need them.
 - *How did you know the bid counts were right?* 87 tenders appear in two independent places. The counts agree for 85 of them. The same check showed that the publisher's 2022-23 counts were wrong, so I did not use those.
+- *How do you know no rows were lost?* The code adds up loaded and rejected rows and stops if they do not equal the raw rows. For Assam: 48,709 files = 39,409 loaded + 9,300 rejected, each with a reason.
+- *What does idempotent mean here?* Running the load twice gives the same result as running it once. Each document is replaced by its tender ID, so it cannot appear twice.
+- *When do you reject a row, and when do you fix it?* A row is rejected only if it is a copy, an older page or a test. If one value is impossible, only that value becomes missing, and the row says why.
 - *Why store a SHA-256?* It is a fingerprint of the file. If the file changes, the download step stops instead of quietly giving different results.
 - *Why keep missing and zero apart?* Zero means nobody bid. Missing means we do not know. Mixing them would give a wrong single-bid rate.
 - *What is a lock file for?* It records exact versions, so everyone gets the same install.

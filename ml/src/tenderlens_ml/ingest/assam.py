@@ -67,6 +67,7 @@ def read_raw(path: Path = RAW_ZIP) -> pd.DataFrame:
             if folder != "concatinated_csvs" or not file.endswith(".csv"):
                 continue
             record = parse_tender(archive.read(name).decode("utf-8"))
+            record["file"] = file
             record["batch"] = "2022-23" if file.startswith("final_") else "2016-21"
             records.append(record)
     frame = pd.DataFrame(records)
@@ -75,6 +76,20 @@ def read_raw(path: Path = RAW_ZIP) -> pd.DataFrame:
     for column in NUMBER_FIELDS.values():
         frame[column] = pd.to_numeric(frame[column].str.replace(",", ""), errors="coerce")
     return frame
+
+
+def identical_copies(path: Path = RAW_ZIP) -> list[str]:
+    """Files in the zip's sub-folder. Stops if any is not an exact copy of a main file."""
+    with zipfile.ZipFile(path) as archive:
+        checksums = {i.filename: i.CRC for i in archive.infolist() if i.filename.endswith(".csv")}
+    copies = []
+    for name, checksum in checksums.items():
+        folder, _, file = name.rpartition("/")
+        if folder.startswith("concatinated_csvs/"):
+            if checksums.get(f"concatinated_csvs/{file}") != checksum:
+                raise ValueError(f"{name} is not an exact copy")
+            copies.append(name)
+    return copies
 
 
 def read_publisher_counts(path: Path = MAPPED_CSV) -> pd.DataFrame:
@@ -100,11 +115,15 @@ def fiscal_year(dates: pd.Series) -> pd.Series:
     return year
 
 
+def latest_pages(raw: pd.DataFrame) -> pd.DataFrame:
+    """A tender with two pages keeps the newer one, which sorts last."""
+    ordered = raw.sort_values("batch", kind="stable")
+    return ordered.drop_duplicates("tender_id", keep="last")
+
+
 def combine(raw: pd.DataFrame, counts: pd.DataFrame) -> pd.DataFrame:
     """One row per tender, with the best available bid count and where it came from."""
-    # A tender in both batches keeps its newer page, which sorts last.
-    latest = raw.sort_values("batch", kind="stable").drop_duplicates("tender_id", keep="last")
-    frame = latest.merge(counts, on="tender_id", how="left", validate="one_to_one")
+    frame = latest_pages(raw).merge(counts, on="tender_id", how="left", validate="one_to_one")
     frame["bid_count"] = frame["listed_bids"].fillna(frame["published_count"])
     frame["bid_count_source"] = None
     frame.loc[frame["published_count"].notna(), "bid_count_source"] = "publisher_count"

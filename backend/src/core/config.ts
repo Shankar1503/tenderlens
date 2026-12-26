@@ -3,7 +3,8 @@ import { z } from 'zod';
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
-  MONGODB_URI: z.string().startsWith('mongodb'),
+  // Must name the database, because Mongoose would otherwise silently use "test".
+  MONGODB_URI: z.string().regex(/^mongodb(\+srv)?:\/\/[^/]+\/[^/?]+/),
   CORS_ORIGIN: z.url().default('http://localhost:5173'),
 });
 

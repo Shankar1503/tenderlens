@@ -4,7 +4,7 @@ TenderLens will help journalists, auditors and procurement analysts decide which
 
 A flag means "worth a human look". It is not evidence of wrongdoing.
 
-**Status:** Phase 1, data check. See the [data report](docs/data-report.md). There is no model or live site yet.
+**Status:** Phase 2, pipeline and database. See the [data report](docs/data-report.md). There is no model or live site yet.
 
 ## Setup
 You need Node.js 24 and [uv](https://docs.astral.sh/uv/). MongoDB is needed to run the API, but not for the default tests.
@@ -31,6 +31,12 @@ To download the data and measure it, run these in `ml/`:
 uv run python -m tenderlens_ml.ingest.download
 uv run python -m tenderlens_ml.validate.profile
 ```
+
+To load the data, set `MONGODB_URI` in `.env`, run `npm run migrate` in `backend/`, then run this in `ml/`:
+```sh
+uv run --env-file ../.env python -m tenderlens_ml.ingest.load
+```
+Add `--dry-run` to clean and check the data without a database.
 
 To run the API, copy `.env.example` to `.env`, set `MONGODB_URI`, then run `npm run dev` in `backend/`.
 

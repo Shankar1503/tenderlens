@@ -24,6 +24,12 @@ describe('loadConfig', () => {
     expect(loadConfig({ MONGODB_URI: 'mongodb://localhost/x' }).PORT).toBe(4000);
   });
 
+  it('requires a database name in the MongoDB address', () => {
+    expect(() => loadConfig({ MONGODB_URI: 'mongodb://localhost:27017/?a=b' })).toThrow(
+      /MONGODB_URI/,
+    );
+  });
+
   it('names a bad variable without leaking its value', () => {
     const load = () => loadConfig({ MONGODB_URI: 'secret-value' });
     expect(load).toThrow(/MONGODB_URI/);

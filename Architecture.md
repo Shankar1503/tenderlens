@@ -1,17 +1,18 @@
 # Architecture
 
-Status: Phase 1. Boxes marked "planned" do not exist yet.
+Status: Phase 2. Boxes marked "planned" do not exist yet.
 
 ## System
 ```mermaid
 flowchart LR
   user[Visitor or analyst] --> web[React app]
   web -->|/api/v1| api[Express API]
-  api --> db[(MongoDB, planned)]
-  ml[Python pipeline, planned] -->|loads tenders, flags, scores| db
+  api --> db[(MongoDB)]
+  ml[Python pipeline] -->|loads tenders and awards| db
 ```
 
-## Data flow (planned)
+## Data flow
+Built up to loading tenders and awards. Rules, models and scores are planned.
 ```mermaid
 flowchart LR
   raw[data/raw, unchanged] --> val[Validate and clean]
@@ -26,7 +27,25 @@ flowchart LR
 ```
 
 ## Database
-No collections yet. They are designed in Phase 2, after the Phase 1 data report. Both states use the same schema in separate collections, each record with a `source` field.
+| Collection | One document per | `_id` |
+|---|---|---|
+| `tenders_assam`, `tenders_hp_health` | tender, same fields in both | tender ID |
+| `awards_hp_health` | award | tender ID and award number |
+| `rejected_rows` | raw row that was not loaded, with a reason | collection and file |
+| `pipeline_runs` | load, with row counts | run ID |
+| `migrations` | migration that has run | migration ID |
+
+- `backend/src/db/migrations/` creates the collections, their validation rules and indexes. The Python loader only writes documents.
+- A missing value is always `null`. A corrected value is named in `quality_issues`.
+- Times are stored in UTC. Both sources use Indian time.
+
+**Row counts, checked on 2026-12-26 with `--dry-run`**
+
+| Collection | Raw rows | Loaded | Rejected |
+|---|---|---|---|
+| `tenders_assam` | 48,709 | 39,409 | 9,209 identical copies, 89 older pages of the same tender, 2 test tenders |
+| `tenders_hp_health` | 3,791 | 3,791 | 0 |
+| `awards_hp_health` | 4,211 | 4,211 | 0 |
 
 ## API
 | Method | Path | Result |
@@ -36,7 +55,7 @@ No collections yet. They are designed in Phase 2, after the Phase 1 data report.
 Errors are always `{ "error": { "code", "message" } }`.
 
 ## ML pipeline
-Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements). Models arrive in Phase 4.
+Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB). Models arrive in Phase 4.
 
 ## Key decisions
 | Decision | Why | Rejected |
@@ -46,6 +65,8 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 | DuckDB for SQL analysis | Real SQL with window functions, on files, with no server | MongoDB aggregations only |
 | Separate collections per state | They are different markets with different fields and licences | One mixed collection |
 | Assam raw file, plus publisher bid counts for 2016-21 | The raw file is complete but lacks early bid counts; the publisher counts match it for 85 of 87 shared tenders | Publisher file alone: its 2022-23 counts are wrong |
+| Replace by `_id`, then delete rows from older runs | Loading twice gives the same result, and the site keeps working during a load | Drop and reload |
+| Validation in both Pandera and MongoDB | Pandera explains bad data before loading; MongoDB protects it from any other writer | Only one of them |
 | `ml/src/tenderlens_ml/` | Tests run against the installed package, not loose folders | Top-level `ml/ingest/` |
 | Python 3.14 | Signed build already installed, and Smart App Control allows it | uv's Python 3.12, which is unsigned and blocked |
 | TypeScript 6.0 | `typescript-eslint` does not support 7 yet | TypeScript 7 |
@@ -55,4 +76,4 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 
 **Frontend:** `react`, `react-dom`, `tailwindcss`, `vite`. Added by shadcn/ui: `shadcn` (base styles), `@base-ui/react` (accessible primitives), `class-variance-authority` and `cn` (class names), `lucide-react` (icons), `tw-animate-css` (animations), `@fontsource-variable/geist` (font). Dev: `vitest`, `jsdom` and Testing Library (tests), ESLint with the React hooks rules, `prettier`.
 
-**ML:** `pandas` (tables). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).
+**ML:** `pandas` (tables), `pandera` (checks on cleaned data), `pymongo` (writes to MongoDB). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).
