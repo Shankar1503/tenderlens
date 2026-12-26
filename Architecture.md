@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 2. Boxes marked "planned" do not exist yet.
+Status: Phase 3. Boxes marked "planned" do not exist yet.
 
 ## System
 ```mermaid
@@ -12,15 +12,15 @@ flowchart LR
 ```
 
 ## Data flow
-Built up to loading tenders and awards. Rules, models and scores are planned.
+Built: loading, SQL analysis and rules. Models and scores are planned. Rule results are saved to `data/processed/` and go to MongoDB together with the scores.
 ```mermaid
 flowchart LR
   raw[data/raw, unchanged] --> val[Validate and clean]
   val --> rej[Rejected rows with reasons]
-  val --> proc[data/processed]
-  proc --> sql[DuckDB analysis]
-  proc --> rules[Rules R1 to R7]
-  proc --> model[Models]
+  val --> sql[DuckDB analysis]
+  val --> rules[Rules R1 to R7]
+  val --> model[Models]
+  val --> db
   rules --> score[Priority score]
   model --> score
   score --> db[(MongoDB)]
@@ -55,7 +55,7 @@ flowchart LR
 Errors are always `{ "error": { "code", "message" } }`.
 
 ## ML pipeline
-Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB). Models arrive in Phase 4.
+Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB), `analysis/` (SQL), `rules/` (flags and buyer rates). Models arrive in Phase 4.
 
 ## Key decisions
 | Decision | Why | Rejected |
@@ -67,6 +67,9 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 | Assam raw file, plus publisher bid counts for 2016-21 | The raw file is complete but lacks early bid counts; the publisher counts match it for 85 of 87 shared tenders | Publisher file alone: its 2022-23 counts are wrong |
 | Replace by `_id`, then delete rows from older runs | Loading twice gives the same result, and the site keeps working during a load | Drop and reload |
 | Validation in both Pandera and MongoDB | Pandera explains bad data before loading; MongoDB protects it from any other writer | Only one of them |
+| Rules return four answers | "Not assessed" keeps missing data apart from "clear" | True or false |
+| R5 disabled | No official threshold could be verified | Guessing ₹1 crore from the data |
+| Empirical Bayes for buyer rates | A buyer with three tenders cannot top the ranking | Raw rates with a minimum count |
 | `ml/src/tenderlens_ml/` | Tests run against the installed package, not loose folders | Top-level `ml/ingest/` |
 | Python 3.14 | Signed build already installed, and Smart App Control allows it | uv's Python 3.12, which is unsigned and blocked |
 | TypeScript 6.0 | `typescript-eslint` does not support 7 yet | TypeScript 7 |
@@ -76,4 +79,4 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 
 **Frontend:** `react`, `react-dom`, `tailwindcss`, `vite`. Added by shadcn/ui: `shadcn` (base styles), `@base-ui/react` (accessible primitives), `class-variance-authority` and `cn` (class names), `lucide-react` (icons), `tw-animate-css` (animations), `@fontsource-variable/geist` (font). Dev: `vitest`, `jsdom` and Testing Library (tests), ESLint with the React hooks rules, `prettier`.
 
-**ML:** `pandas` (tables), `pandera` (checks on cleaned data), `pymongo` (writes to MongoDB). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).
+**ML:** `pandas` (tables), `pandera` (checks on cleaned data), `pymongo` (writes to MongoDB), `duckdb` (SQL on tables in memory). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).

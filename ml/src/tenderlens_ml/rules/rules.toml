@@ -1,0 +1,55 @@
+# Thresholds for the red-flag rules. A flag means "worth a human look".
+# severity: 1 low, 2 medium, 3 high. Phase 4 uses it as a weight in the priority score.
+
+min_peers = 30
+value_bands = [2_500_000, 10_000_000, 50_000_000]  # rupees: 25 lakh, 1 crore, 5 crore
+
+[R1]
+name = "One bid received"
+sources = ["assam"]
+severity = 3
+competitive_types = ["Open Tender", "Open Limited", "Global Tenders", "Limited"]
+
+[R2]
+name = "Short bidding window"
+sources = ["assam"]
+severity = 2
+peer_quantile = 0.05     # shorter than 95% of similar tenders
+max_share_of_median = 0.5  # and at most half the typical window
+
+[R3]
+name = "Restricted tender type"
+sources = ["assam"]
+severity = 2
+restricted_types = ["Limited", "Single"]
+open_types = ["Open Tender", "Open Limited", "Global Tenders"]
+min_open_share = 0.9
+
+[R4]
+name = "Possible split purchase"
+sources = ["assam", "hp_health"]
+severity = 1
+max_days_apart = 30
+min_title_words = 4
+
+[R5]
+name = "Value just below a threshold"
+sources = ["assam", "hp_health"]
+severity = 2
+# Disabled: no official threshold with its effective dates could be verified (2026-12-26).
+# To enable it, add threshold, source_url, effective_from and effective_to from an official rule.
+enabled = false
+
+[R6]
+name = "High supplier share"
+sources = ["hp_health"]
+severity = 2
+min_buyer_awards = 10
+min_supplier_awards = 5
+min_share = 0.2
+
+[R7]
+name = "Unusual estimated value"
+sources = ["assam", "hp_health"]
+severity = 1
+max_robust_z = 3.5

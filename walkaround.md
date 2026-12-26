@@ -1,6 +1,6 @@
 # Walkaround
 
-A guided tour in simple English. It grows with each phase. Today it covers the skeleton, the data check, and cleaning and loading. There are no rules or models yet.
+A guided tour in simple English. It grows with each phase. Today it covers the skeleton, the data check, cleaning and loading, the SQL analysis and the rules. There are no models yet.
 
 ## The big picture
 There are three parts. The **frontend** is what people see. The **backend** answers its requests. The **ML package** will prepare the data and compute flags and scores. The backend and ML package never call each other: they will share a database.
@@ -68,6 +68,43 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 - *Why store a SHA-256?* It is a fingerprint of the file. If the file changes, the download step stops instead of quietly giving different results.
 - *Why keep missing and zero apart?* Zero means nobody bid. Missing means we do not know. Mixing them would give a wrong single-bid rate.
 - *What is a lock file for?* It records exact versions, so everyone gets the same install.
+
+## SQL analysis (`ml/src/tenderlens_ml/analysis/`)
+**What it does:** runs 9 SQL queries on the clean data and writes the tables to `docs/analysis-results.md`.
+
+**Why it exists:** it answers simple questions first, and it shows which rules make sense.
+
+**How to run it:** `uv run python -m tenderlens_ml.analysis.run` inside `ml/`.
+
+**Real example:** `06_repeat_titles.sql` uses `LAG` to look at the earlier tender with the same title. In 45% of repeats the earlier one had been cancelled or was unsuccessful. So a repeated title is often just a second try.
+
+**Interview questions**
+- *What is a CTE?* A named step at the top of a query (`WITH ...`). It lets me read a long query from top to bottom.
+- *GROUP BY or a window function?* GROUP BY gives one row per group. A window function keeps every row and adds a value from its group, such as a rank or the previous row.
+- *Why DuckDB?* It runs real SQL on tables in memory, with no server to install.
+
+## Rules (`ml/src/tenderlens_ml/rules/`)
+**What it does:** checks each tender against six rules and writes a plain-English reason for each flag. A seventh rule, R5, is switched off.
+
+**Why it exists:** a reader can check a rule by hand. That is harder with a model.
+
+**How to run it:** `uv run python -m tenderlens_ml.rules.run` inside `ml/`.
+
+**Files to know**
+- `rules.toml` holds every threshold.
+- `peers.py` finds similar tenders and widens the group when there are fewer than 30.
+- `engine.py` holds the rules.
+- `buyer_rates.py` adjusts each buyer's rate for its sample size.
+
+**Real example:** "This tender received one bid. 17% of 3,238 similar tenders also received one. Specialised work or a remote location can explain this."
+
+**Interview questions**
+- *Why compare with peers?* A 7-day window may be normal for a small purchase and unusual for a large road. A single cut-off would be unfair.
+- *What is empirical Bayes shrinkage?* Each buyer's rate is pulled towards the average. The pull is strong when the buyer has few tenders and weak when it has many. A buyer with 9 single-bid tenders out of 13 moves from 69% to 34%.
+- *Why is R5 off?* It needs an official threshold. I could not verify one, so I did not guess, even though values do bunch below ₹1 crore.
+- *Why use the median and not the mean in R7?* A few huge values pull the mean and the standard deviation up, which would hide the very values I am looking for.
+- *What bug did your tests find?* A rule crashed when nothing was flagged. The real data hid it, because every rule flags something there.
+- *How accurate are the rules?* I cannot say, because there are no true labels. A flag is a reason to look, not a finding.
 
 ## Checks
 **What they do:** pre-commit runs quick checks before each commit. GitHub Actions runs every check on a clean Linux machine, with a real MongoDB.

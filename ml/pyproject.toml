@@ -5,6 +5,7 @@ description = "Data pipeline, rules and models for TenderLens"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
+    "duckdb>=2.0.1",
     "pandas>=3.1.2",
     "pandera>=0.37.1",
     "pymongo>=4.20.3",

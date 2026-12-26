@@ -1,0 +1,63 @@
+{
+  "assam": {
+    "tenders": 39409,
+    "tenders_with_a_flag": 9148,
+    "flags_per_flagged_tender": {
+      "1": 8051,
+      "2": 1040,
+      "3": 57
+    },
+    "rules": {
+      "R1": {
+        "clear": 32890,
+        "flagged": 4077,
+        "not_assessed": 2417,
+        "not_applicable": 25
+      },
+      "R2": {
+        "clear": 37678,
+        "flagged": 1712,
+        "not_assessed": 19
+      },
+      "R3": {
+        "clear": 39019,
+        "flagged": 390
+      },
+      "R4": {
+        "clear": 20020,
+        "not_assessed": 9468,
+        "not_applicable": 6991,
+        "flagged": 2930
+      },
+      "R7": {
+        "clear": 32835,
+        "not_assessed": 5381,
+        "flagged": 1193
+      }
+    }
+  },
+  "hp_health": {
+    "tenders": 3791,
+    "tenders_with_a_flag": 198,
+    "flags_per_flagged_tender": {
+      "1": 198
+    },
+    "rules": {
+      "R4": {
+        "clear": 3572,
+        "flagged": 145,
+        "not_assessed": 74
+      },
+      "R6": {
+        "clear": 3540,
+        "not_assessed": 207,
+        "flagged": 44
+      },
+      "R7": {
+        "not_assessed": 3343,
+        "clear": 439,
+        "flagged": 9
+      }
+    }
+  }
+}
