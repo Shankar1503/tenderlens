@@ -19,7 +19,7 @@ describe.skipIf(!uri)('migrations', () => {
   });
 
   it('runs once, then does nothing', async () => {
-    expect(await migrate(db())).toEqual(['001-create-collections']);
+    expect(await migrate(db())).toEqual(['001-create-collections', '002-results-and-reviews']);
     expect(await migrate(db())).toEqual([]);
   });
 

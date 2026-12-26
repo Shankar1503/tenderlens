@@ -5,7 +5,10 @@ import { connectDb, disconnectDb } from './db/connection.js';
 const config = loadConfig();
 await connectDb(config.MONGODB_URI);
 
-const server = createApp(config.CORS_ORIGIN).listen(config.PORT, () => {
+const server = createApp({
+  corsOrigin: config.CORS_ORIGIN,
+  secureCookies: config.NODE_ENV === 'production',
+}).listen(config.PORT, () => {
   console.log(`TenderLens API listening on port ${config.PORT}`);
 });
 

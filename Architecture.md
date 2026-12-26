@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 4. Boxes marked "planned" do not exist yet.
+Status: Phase 5. Boxes marked "planned" do not exist yet.
 
 ## System
 ```mermaid
@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 ## Data flow
-Built: everything up to the priority score. Flags, scores, predictions and similar titles are saved to `data/processed/`. Writing them to MongoDB is planned for Phase 5.
+Everything here is built. Flags, scores, predictions and similar titles are saved to `data/processed/`, then loaded together with the tenders.
 ```mermaid
 flowchart LR
   raw[data/raw, unchanged] --> val[Validate and clean]
@@ -31,12 +31,17 @@ flowchart LR
 | Collection | One document per | `_id` |
 |---|---|---|
 | `tenders_assam`, `tenders_hp_health` | tender, same fields in both | tender ID |
+| `buyer_rates` | Assam buyer, with its adjusted single-bid rate | buyer name |
+| `models` | exported model | `single_bid` |
+| `users`, `sessions` | analyst account, sign-in | automatic, hash of the token |
+| `reviews` | reviewed flag | automatic, unique per tender and rule |
 | `awards_hp_health` | award | tender ID and award number |
 | `rejected_rows` | raw row that was not loaded, with a reason | collection and file |
 | `pipeline_runs` | load, with row counts | run ID |
 | `migrations` | migration that has run | migration ID |
 
 - `backend/src/db/migrations/` creates the collections, their validation rules and indexes. The Python loader only writes documents.
+- Each tender also holds its score, checks, similar tenders and prediction. The API writes only `users`, `sessions` and `reviews`, so loading data again never deletes a review.
 - A missing value is always `null`. A corrected value is named in `quality_issues`.
 - Times are stored in UTC. Both sources use Indian time.
 
@@ -51,12 +56,24 @@ flowchart LR
 ## API
 | Method | Path | Result |
 |---|---|---|
-| GET | `/api/v1/health` | 200 when MongoDB is connected, 503 when it is not |
+| GET | `/health` | 200 when MongoDB is connected, 503 when it is not |
+| GET | `/overview`, `/filters` | Totals and trends, and the values to filter by |
+| GET | `/tenders`, `/tenders/export.csv` | Search, filter, sort, pages or CSV |
+| GET | `/tenders/{source}/{id}` | One tender with checks, similar tenders and reviews |
+| GET | `/buyers`, `/buyers/profile` | Buyers, and one buyer next to all others |
+| GET | `/suppliers` | Supplier shares per office, Himachal Pradesh only |
+| POST | `/predict` | Estimated chance of a single bid |
+| POST, GET | `/auth/login`, `/auth/logout`, `/auth/me` | Sign in, sign out, who am I |
+| PUT, DELETE | `/tenders/{source}/{id}/reviews/{ruleId}` | Review a flag, signed-in analysts only |
+
+All paths start with `/api/v1`. Full documentation is at `/api/v1/docs`, built from the same Zod schemas that check the input.
+
+**Layers:** `api/` (routes) calls `services/` (logic and queries), which uses `db/`. `schemas/` holds the input rules.
 
 Errors are always `{ "error": { "code", "message" } }`.
 
 ## ML pipeline
-Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB), `analysis/` (SQL), `rules/` (flags and buyer rates). `features/publication.py` (features known at publication), `models/` (training, predictions, anomalies, similar titles), `evaluate/` (metrics and SHAP values), `rules/score.py` (priority score). Results: `docs/model-card.md`.
+Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB), `analysis/` (SQL), `rules/` (flags and buyer rates). `features/publication.py` (features known at publication), `models/` (training, predictions, anomalies, similar titles), `evaluate/` (metrics and SHAP values), `rules/score.py` (priority score), `models/export.py` (the model as plain data), `ingest/results.py` (results for MongoDB). Results: `docs/model-card.md`.
 
 ## Key decisions
 | Decision | Why | Rejected |
@@ -76,12 +93,19 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 | Single-bid probability stays out of the priority score | The model is weak, and a prediction is not evidence | One combined score |
 | SHAP values from LightGBM | Same method, no extra package, and Windows blocks the `shap` package here | `shap` |
 | MLflow run logs in plain files | Needs no database or server. MLflow no longer updates this format, which is fine for local logs | A tracking server |
+| Results stored inside each tender | One query can filter, sort and show by score | A separate results collection, joined on every request |
+| Model exported as plain data and run in Node | No second server. Node and Python agree on 3,000 real tenders | A Python service, or ONNX |
+| Predictor effects follow the path through each tree | Short code that always adds up to the prediction. Saved predictions use SHAP values, so the two can differ | SHAP in Node |
+| Session cookie, with a hashed token in MongoDB | Scripts cannot read it, and signing out works at once | JWT in browser storage |
+| Accounts created by a command | Only the owner should add analysts | Public sign-up |
+| Title search checks each word | Easy to explain, and finds parts of words | MongoDB text index |
+| Summaries kept in memory until the next load | The data changes only when the pipeline runs | Recalculating on every visit |
 | `ml/src/tenderlens_ml/` | Tests run against the installed package, not loose folders | Top-level `ml/ingest/` |
 | Python 3.14 | Signed build already installed, and Smart App Control allows it | uv's Python 3.12, which is unsigned and blocked |
 | TypeScript 6.0 | `typescript-eslint` does not support 7 yet | TypeScript 7 |
 
 ## Dependencies
-**Backend:** `express` (HTTP), `mongoose` (MongoDB models), `zod` (validates settings and input), `helmet` (security headers), `cors` (lets the frontend's address call the API). Dev: `tsx` (runs TypeScript), `vitest` and `supertest` (tests), `vite` (needed by Vitest), `eslint`, `typescript-eslint`, `prettier`.
+**Backend:** `express` (HTTP), `mongoose` (MongoDB models), `zod` (validates settings and input), `helmet` (security headers), `cors` (lets the frontend's address call the API), `express-rate-limit` (slows password guessing and heavy use), `swagger-ui-express` (API documentation page). Passwords use `scrypt` from Node itself. Dev: `tsx` (runs TypeScript), `vitest` and `supertest` (tests), `vite` (needed by Vitest), `eslint`, `typescript-eslint`, `prettier`.
 
 **Frontend:** `react`, `react-dom`, `tailwindcss`, `vite`. Added by shadcn/ui: `shadcn` (base styles), `@base-ui/react` (accessible primitives), `class-variance-authority` and `cn` (class names), `lucide-react` (icons), `tw-animate-css` (animations), `@fontsource-variable/geist` (font). Dev: `vitest`, `jsdom` and Testing Library (tests), ESLint with the React hooks rules, `prettier`.
 

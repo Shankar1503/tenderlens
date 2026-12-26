@@ -4,7 +4,7 @@ TenderLens will help journalists, auditors and procurement analysts decide which
 
 A flag means "worth a human look". It is not evidence of wrongdoing.
 
-**Status:** Phase 4, models. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
+**Status:** Phase 5, API. The API is written, but the full data has not been loaded into MongoDB yet. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
 
 ## Setup
 You need Node.js 24 and [uv](https://docs.astral.sh/uv/). MongoDB is needed to run the API, but not for the default tests.
@@ -32,12 +32,6 @@ uv run python -m tenderlens_ml.ingest.download
 uv run python -m tenderlens_ml.validate.profile
 ```
 
-To load the data, set `MONGODB_URI` in `.env`, run `npm run migrate` in `backend/`, then run this in `ml/`:
-```sh
-uv run --env-file ../.env python -m tenderlens_ml.ingest.load
-```
-Add `--dry-run` to clean and check the data without a database.
-
 To run the SQL analysis and the rules, which need no database, run these in `ml/`:
 ```sh
 uv run python -m tenderlens_ml.analysis.run
@@ -51,7 +45,18 @@ uv run python -m tenderlens_ml.models.predict
 uv run python -m tenderlens_ml.models.run_unsupervised
 ```
 
-To run the API, copy `.env.example` to `.env`, set `MONGODB_URI`, then run `npm run dev` in `backend/`.
+To load everything, copy `.env.example` to `.env`, set `MONGODB_URI`, and run `npm run migrate` in `backend/`. Then run this in `ml/`, after the rules and models:
+```sh
+uv run --env-file ../.env python -m tenderlens_ml.ingest.load
+```
+Add `--dry-run` to clean and check the data without a database.
+
+To run the API, use these in `backend/`:
+```sh
+npm run create-analyst -- YOUR_USERNAME
+npm run dev
+```
+The first command asks for a password and creates an account that can review flags. The API documentation is then at http://localhost:4000/api/v1/docs.
 
 To turn on the commit checks, run this from the root:
 ```sh

@@ -1,32 +1,37 @@
 # Walkaround
 
-A guided tour in simple English. It grows with each phase. Today it covers the skeleton, the data check, cleaning and loading, the SQL analysis and the rules. There are no models yet.
+A guided tour in simple English. It grows with each phase. Today it covers the data pipeline, the rules, the models and the API. The website itself is still a placeholder.
 
 ## The big picture
-There are three parts. The **frontend** is what people see. The **backend** answers its requests. The **ML package** will prepare the data and compute flags and scores. The backend and ML package never call each other: they will share a database.
+There are three parts. The **frontend** is what people see. The **backend** answers its requests. The **ML package** prepares the data and computes flags and scores. The backend and ML package never call each other: they share a database.
 
 ## Backend (`backend/`)
-**What it does:** starts a web server with one route that says whether the database is reachable.
+**What it does:** an Express API that reads tenders, scores and summaries from MongoDB, runs the single-bid model, and lets signed-in analysts review flags.
 
-**Why it exists:** the browser must not talk to the database directly.
+**Why it exists:** the browser must not talk to the database directly. The API checks every input and decides what is public.
 
-**How to run it:** copy `.env.example` to `.env`, start MongoDB, then `npm run dev` inside `backend/`. MongoDB is not installed on this computer yet, so for now run `npm test`.
-
-**Real example:** without a database, `GET /api/v1/health` returns status 503 and
-```json
-{ "status": "degraded", "database": "disconnected" }
-```
+**How to run it:** see the README. The API documentation is at `/api/v1/docs`.
 
 **Files to know**
-- `src/app.ts` builds the app; `src/server.ts` starts it. Because they are separate, tests need no open port.
-- `src/core/config.ts` checks settings at startup and never prints their values.
-- `src/db/migrate.ts` creates the collections, rules and indexes. Each step runs only once.
-- `src/core/errors.ts` gives every error the same shape.
+- `src/app.ts` builds the app. `src/server.ts` starts it.
+- `src/api/` holds the routes, `src/services/` the logic, `src/schemas/inputs.ts` the input rules.
+- `src/services/predictor.ts` runs the exported model.
+- `src/services/auth.ts` handles passwords and sessions.
+- `src/core/config.ts` reads settings and `src/core/errors.ts` gives every error the same shape.
+- `src/db/migrations/` creates collections and indexes. `npm run migrate` runs each migration once.
+
+**Real example:** `GET /api/v1/tenders?source=assam&rule=R1&year=2019&sort=score` lists the 2019-20 tenders that got one bid, highest priority first. Zod checks each value, the service builds the filter, and MongoDB returns 25 rows.
 
 **Interview questions**
-- *Why return 503 instead of 200 with a message?* Hosting tools read the status code. 503 tells them the service is not ready.
-- *Why validate environment variables?* The app stops at once with a clear message, instead of failing later in a confusing way.
-- *Why Zod when you have TypeScript?* TypeScript types vanish when the code runs. Zod checks the real values.
+- *Why split `app.ts` and `server.ts`?* Tests can use the app without opening a port.
+- *What is NoSQL injection, and how do you stop it?* Someone sends `{"$ne": ""}` where text is expected, and the query matches everything. Zod accepts only plain values of the right type.
+- *How do you store passwords?* As a scrypt hash with a random salt. It is slow on purpose, so guessing is expensive.
+- *Why a session cookie and not a JWT in local storage?* Page scripts cannot read an httpOnly cookie. I can also end a session at once by deleting it.
+- *How does Node run a Python model?* I export the trees as plain data and walk down them. A test compares both on the same cases.
+- *What was your hardest bug?* Node and Python gave different predictions for some tenders. May and July have the same cosine except in the last digit, and the trees split on it. I now export Python's exact values.
+- *Why does the CSV export add an apostrophe to some titles?* Excel runs a cell that starts with "=" as a formula. The apostrophe makes it plain text.
+- *Why store results inside the tender?* The list needs to filter and sort by score. One document means one query and no join.
+- *Why a migration and not automatic indexes?* The change is written down, runs once, and happens when I choose.
 
 ## Frontend (`frontend/`)
 **What it does:** shows one placeholder page.

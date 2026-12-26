@@ -11,7 +11,9 @@ describe.skipIf(!uri)('API with MongoDB', () => {
   afterAll(() => disconnectDb());
 
   it('reports healthy', async () => {
-    const res = await request(createApp('http://localhost:5173')).get('/api/v1/health');
+    const res = await request(createApp({ corsOrigin: 'http://localhost:5173' })).get(
+      '/api/v1/health',
+    );
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: 'ok', database: 'connected' });
   });

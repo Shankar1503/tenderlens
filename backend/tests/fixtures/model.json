@@ -1,0 +1,1556 @@
+{
+  "model": {
+    "categories": [
+      {
+        "feature": "category",
+        "names": [
+          {
+            "name": "Works",
+            "column": 0
+          }
+        ],
+        "other_column": null
+      },
+      {
+        "feature": "product_category",
+        "names": [
+          {
+            "name": "Bridges",
+            "column": 1
+          },
+          {
+            "name": "Roads",
+            "column": 2
+          }
+        ],
+        "other_column": null
+      },
+      {
+        "feature": "tender_type",
+        "names": [
+          {
+            "name": "Open Tender",
+            "column": 3
+          }
+        ],
+        "other_column": null
+      },
+      {
+        "feature": "buyer",
+        "names": [
+          {
+            "name": "A",
+            "column": 4
+          },
+          {
+            "name": "B",
+            "column": 5
+          }
+        ],
+        "other_column": null
+      }
+    ],
+    "numbers": [
+      {
+        "feature": "log_value",
+        "column": 6,
+        "median": 5.989941119064008,
+        "mean": 5.991592324243244,
+        "scale": 0.3000592452887012
+      },
+      {
+        "feature": "value_missing",
+        "column": 7,
+        "median": 0.0,
+        "mean": 0.0,
+        "scale": 1.0
+      },
+      {
+        "feature": "bid_validity_days",
+        "column": 8,
+        "median": 180.0,
+        "mean": 180.0,
+        "scale": 1.0
+      },
+      {
+        "feature": "month_sin",
+        "column": 9,
+        "median": 1.2246467991473532e-16,
+        "mean": 0.007169872981077793,
+        "scale": 0.706539873553811
+      },
+      {
+        "feature": "month_cos",
+        "column": 10,
+        "median": 6.123233995736766e-17,
+        "mean": 0.000999999999999952,
+        "scale": 0.7076362059702711
+      },
+      {
+        "feature": "title_words",
+        "column": 11,
+        "median": 3.0,
+        "mean": 3.0,
+        "scale": 1.0
+      },
+      {
+        "feature": "buyer_past_tenders",
+        "column": 12,
+        "median": 6.214608098422191,
+        "mean": 5.965018762153184,
+        "scale": 1.0456043255849121
+      },
+      {
+        "feature": "buyer_past_single_rate",
+        "column": 13,
+        "median": 0.3472964639287877,
+        "mean": 0.41481371350281476,
+        "scale": 0.11885608197128207
+      },
+      {
+        "feature": "product_past_single_rate",
+        "column": 14,
+        "median": 0.42260329824108356,
+        "mean": 0.4173985751162456,
+        "scale": 0.03289884027769458
+      }
+    ],
+    "trees": [
+      [
+        -0.224246,
+        4,
+        1.0000000180025095e-35,
+        [-0.200995, 6, 0.2779446059326077, [-0.1907269309955372], [-0.22128034031861019]],
+        [
+          -0.235703,
+          6,
+          0.20831081084484399,
+          [
+            -0.22379,
+            6,
+            -0.7242199375238784,
+            [-0.213767, 6, -1.190807118428326, [-0.2229243093992731], [-0.20682104156776682]],
+            [-0.231027, 6, -0.20480312663804487, [-0.23627918898872224], [-0.22417012597369465]]
+          ],
+          [-0.24993777177571827]
+        ]
+      ],
+      [
+        -0.00130355,
+        4,
+        1.0000000180025095e-35,
+        [0.0190008, 6, 0.5766558036701118, [0.02638132114497259], [-0.003504028862046237]],
+        [
+          -0.0117796,
+          6,
+          0.1672780640760204,
+          [
+            -0.000653234,
+            9,
+            1.0000000180025095e-35,
+            [-0.00673389, 6, -0.5832373745098175, [0.0012019022032851135], [-0.013813686109895699]],
+            [0.007637409270236592]
+          ],
+          [-0.0237825, 9, 0.9565529904373734, [-0.02900448101169073], [-0.0041263187743163735]]
+        ]
+      ],
+      [
+        -2.41854e-5,
+        4,
+        1.0000000180025095e-35,
+        [0.0203139, 6, 0.2779446059326077, [0.03074751847083188], [0.001692479168674418]],
+        [
+          -0.0105828,
+          6,
+          0.20277727180781727,
+          [
+            9.647449999999999e-5,
+            9,
+            1.0000000180025095e-35,
+            [-0.0073802, 6, -0.5832373745098175, [0.0024407243546927756], [-0.015936690887925528]],
+            [0.010494535245238058]
+          ],
+          [-0.0238906, 9, 0.9565529904373734, [-0.030077614398689834], [-0.003845534634673713]]
+        ]
+      ],
+      [
+        -0.000611234,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.0200369,
+          6,
+          0.5766558036701118,
+          [0.0266068, 10, -0.7079909080020247, [0.012497892017151471], [0.03229635232009347]],
+          [-0.0010867602411830648]
+        ],
+        [
+          -0.0110636,
+          6,
+          -0.5550166626074454,
+          [0.006474109872076641],
+          [
+            -0.018026,
+            6,
+            0.20831081084484399,
+            [-0.00896511, 6, -0.2720240544243298, [-0.022405279880147226], [-0.000438629735494207]],
+            [-0.023107006222430965]
+          ]
+        ]
+      ],
+      [
+        -0.000255832,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.0195605,
+          6,
+          -0.07795070835300592,
+          [0.03136354828723327],
+          [0.00569936, 12, 0.057036892236103066, [-0.0031549219945848223], [0.0170835661581226]]
+        ],
+        [
+          -0.0103227,
+          6,
+          0.20277727180781727,
+          [-0.000410679, 9, 0.9565529904373734, [-0.004027350670086318], [0.008882757809058874]],
+          [-0.0222351, 9, 0.9565529904373734, [-0.027970141435049254], [-0.0026159835425527233]]
+        ]
+      ],
+      [
+        0.000769666,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.0200974,
+          6,
+          -0.3679130501253868,
+          [0.03629000201099962],
+          [0.00898178, 12, -0.6942628826657781, [-0.006771651905403835], [0.015477364537893288]]
+        ],
+        [
+          -0.00937705,
+          6,
+          0.20277727180781727,
+          [
+            4.9218399999999996e-5,
+            9,
+            0.9565529904373734,
+            [-0.00556660509027546],
+            [0.01497564439869949]
+          ],
+          [-0.0209109, 9, 0.9565529904373734, [-0.025772656237662086], [-0.004345053295397111]]
+        ]
+      ],
+      [
+        -0.00118342,
+        4,
+        1.0000000180025095e-35,
+        [0.0172805, 6, 0.3119479924904504, [0.026938557414196408], [-0.0010573730146718385]],
+        [
+          -0.0105403,
+          6,
+          0.20831081084484399,
+          [
+            -0.000278359,
+            9,
+            0.9565529904373734,
+            [-0.00451886, 6, -0.5832373745098175, [0.0032859740574676063], [-0.01126715707337308]],
+            [0.011249399738975149]
+          ],
+          [-0.0230481, 9, 0.9565529904373734, [-0.028316258933256185], [-0.004253917820241823]]
+        ]
+      ],
+      [
+        -0.000925392,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.016862,
+          6,
+          -0.10393345475521197,
+          [0.02833215415243579],
+          [0.00429205, 12, 0.057036892236103066, [-0.0025353862363373], [0.014049932207178718]]
+        ],
+        [
+          -0.0101407,
+          9,
+          0.9565529904373734,
+          [-0.0155463, 6, 0.1207475533503145, [-0.0059986485191250195], [-0.02492197540015685]],
+          [0.0056865, 6, 0.19127978673388346, [0.011404081291943967], [-0.002040091657728163]]
+        ]
+      ],
+      [
+        0.000479853,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.0193179,
+          6,
+          0.6971893842629643,
+          [
+            0.0255373,
+            10,
+            -0.9666163151648518,
+            [0.011330879694873928],
+            [0.0292442, 6, -0.04154140737462721, [0.03395671880802609], [0.016052505995211245]]
+          ],
+          [-0.003935390326322209]
+        ],
+        [
+          -0.00939895,
+          6,
+          -0.5974450304302602,
+          [0.00736828693366567],
+          [-0.0156412, 6, 0.6767477917529513, [-0.010832042803008672], [-0.022604643939130704]]
+        ]
+      ],
+      [
+        0.000484841,
+        5,
+        1.0000000180025095e-35,
+        [
+          -0.00727968,
+          6,
+          0.20277727180781727,
+          [0.0014128, 10, -0.7079909080020247, [-0.008171674237928915], [0.0060370298508568175]],
+          [-0.0179182, 9, 0.9565529904373734, [-0.022716853377362182], [-0.001225071553740412]]
+        ],
+        [
+          0.0160246,
+          6,
+          -0.10393345475521197,
+          [0.02711052349427246],
+          [0.0043706, 12, 0.1109954193407834, [-0.005192910840008973], [0.0177366443500871]]
+        ]
+      ],
+      [
+        -0.00188166,
+        4,
+        1.0000000180025095e-35,
+        [0.0147222, 6, 0.5766558036701118, [0.021678832070445186], [-0.005560844008697987]],
+        [
+          -0.0102469,
+          6,
+          0.20277727180781727,
+          [
+            -0.00200085,
+            6,
+            -0.5347389180645353,
+            [0.00305582, 6, -1.2135456373306337, [-0.003167734421663482], [0.006557437691333912]],
+            [-0.00733235, 6, -0.20480312663804487, [-0.018845089601143544], [0.0020632813784810765]]
+          ],
+          [-0.020147708748780607]
+        ]
+      ],
+      [
+        0.000751919,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.0176046,
+          6,
+          0.2779446059326077,
+          [0.0250453, 10, -0.7079909080020247, [0.012005663196430268], [0.029732604179284222]],
+          [0.003502072251799142]
+        ],
+        [
+          -0.00832388,
+          6,
+          0.20831081084484399,
+          [
+            0.0010816,
+            6,
+            -0.5550166626074454,
+            [0.0068608177986180805],
+            [-0.00488361, 6, -0.20480312663804487, [-0.013234646245183269], [0.0030914144659578567]]
+          ],
+          [-0.01995298603211724]
+        ]
+      ],
+      [
+        0.000644443,
+        6,
+        0.19127978673388346,
+        [
+          0.00915122,
+          4,
+          1.0000000180025095e-35,
+          [0.0197191739348959],
+          [
+            0.00281626,
+            9,
+            0.9565529904373734,
+            [-0.00106471, 6, -0.5832373745098175, [0.006589274742106235], [-0.008373711302256689]],
+            [0.012315244145612716]
+          ]
+        ],
+        [
+          -0.0110508,
+          4,
+          1.0000000180025095e-35,
+          [0.004655319595436821],
+          [-0.0178937, 9, 0.9565529904373734, [-0.02320378863362444], [-0.0004586051377451998]]
+        ]
+      ],
+      [
+        0.00067875,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.0155894,
+          6,
+          0.19127978673388346,
+          [0.02371084447330099],
+          [0.00249203, 12, -0.014996104057073545, [-0.006737866663370445], [0.012266743289543691]]
+        ],
+        [
+          -0.00719609,
+          9,
+          0.9565529904373734,
+          [
+            -0.0120667,
+            6,
+            -0.5613532818649106,
+            [0.002605064592065883],
+            [-0.0176981, 6, 0.20831081084484399, [-0.00969625685354343], [-0.022021645552584488]]
+          ],
+          [0.007379193353094408]
+        ]
+      ],
+      [
+        0.000205932,
+        5,
+        1.0000000180025095e-35,
+        [
+          -0.00788319,
+          6,
+          0.05618231695068632,
+          [
+            0.00115563,
+            6,
+            -0.6775323367666758,
+            [0.006983151395761841],
+            [-0.00443417, 6, -0.20480312663804487, [-0.011897288150910868], [0.007578802413740056]]
+          ],
+          [-0.0174351, 10, -0.7079909080020247, [-0.02535151944307473], [-0.012262218787150392]]
+        ],
+        [0.0159894, 6, 0.2779446059326077, [0.022621799847615875], [0.0030625156125723904]]
+      ],
+      [
+        9.426e-5,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.0135152,
+          6,
+          0.2779446059326077,
+          [0.0205396, 10, -0.7079909080020247, [0.007667151999505861], [0.02524837279216545]],
+          [0.00034642298990489523]
+        ],
+        [
+          -0.00704484,
+          6,
+          -0.5550166626074454,
+          [0.005989913880489764],
+          [
+            -0.0126296,
+            12,
+            0.5973531147764904,
+            [-0.0171173, 6, 0.1672780640760204, [-0.00776532095349684], [-0.022231514816840693]],
+            [-0.006018302281596742]
+          ]
+        ]
+      ],
+      [
+        -0.000384095,
+        5,
+        1.0000000180025095e-35,
+        [
+          -0.00806865,
+          6,
+          0.6767477917529513,
+          [
+            -0.00263722,
+            6,
+            -0.7157629873370558,
+            [0.007108112102986312],
+            [
+              -0.00708934,
+              9,
+              -0.010147867444499982,
+              [-0.014098276830547625],
+              [
+                6.29567e-5,
+                10,
+                -0.00141315550499408,
+                [-0.007727278627845436],
+                [0.008046997810193985]
+              ]
+            ]
+          ],
+          [-0.02135887090875795]
+        ],
+        [0.0143205, 6, 0.2779446059326077, [0.022281120152670933], [-0.0006205529419556585]]
+      ],
+      [
+        -0.000527953,
+        4,
+        1.0000000180025095e-35,
+        [
+          0.014517,
+          6,
+          0.5918617097375848,
+          [0.0205679, 9, -0.36398493928947573, [0.011253458402743215], [0.025392174642877293]],
+          [-0.003850038351937249]
+        ],
+        [
+          -0.00827133,
+          9,
+          0.9565529904373734,
+          [-0.0128849, 6, 0.20831081084484399, [-0.005349157623045853], [-0.021748047078981057]],
+          [0.00567937, 12, 0.543267456938741, [-0.0025805609394823356], [0.013570595869708697]]
+        ]
+      ],
+      [
+        -0.000716961,
+        6,
+        0.19127978673388346,
+        [
+          0.00640111,
+          13,
+          0.8293992364973045,
+          [
+            0.000988287,
+            9,
+            1.0000000180025095e-35,
+            [-0.00512124, 6, -0.5832373745098175, [0.003428525441186848], [-0.012545059497181647]],
+            [0.00901747210601443]
+          ],
+          [0.017968395218713556]
+        ],
+        [
+          -0.0104676,
+          9,
+          0.9565529904373734,
+          [-0.0155153, 13, 1.007882684667184, [-0.020114156205701755], [0.0005913960700795498]],
+          [0.004999935661036785]
+        ]
+      ],
+      [
+        -0.00104231,
+        5,
+        1.0000000180025095e-35,
+        [
+          -0.00815134,
+          6,
+          -0.5550166626074454,
+          [0.0030085, 10, 1.0000000180025095e-35, [-0.0020695067917962454], [0.010434324765262508]],
+          [-0.0127248, 9, 0.9565529904373734, [-0.017141806037755267], [0.0007165896486272328]]
+        ],
+        [
+          0.0123131,
+          6,
+          0.5766558036701118,
+          [0.0173346, 9, 0.9565529904373734, [0.011286103552320525], [0.0304110528080502]],
+          [-0.0028713394543696136]
+        ]
+      ]
+    ],
+    "months": [
+      {
+        "month": 1,
+        "sin": 0.49999999999999994,
+        "cos": 0.8660254037844387
+      },
+      {
+        "month": 2,
+        "sin": 0.8660254037844386,
+        "cos": 0.5000000000000001
+      },
+      {
+        "month": 3,
+        "sin": 1.0,
+        "cos": 6.123233995736766e-17
+      },
+      {
+        "month": 4,
+        "sin": 0.8660254037844387,
+        "cos": -0.4999999999999998
+      },
+      {
+        "month": 5,
+        "sin": 0.49999999999999994,
+        "cos": -0.8660254037844387
+      },
+      {
+        "month": 6,
+        "sin": 1.2246467991473532e-16,
+        "cos": -1.0
+      },
+      {
+        "month": 7,
+        "sin": -0.4999999999999997,
+        "cos": -0.8660254037844388
+      },
+      {
+        "month": 8,
+        "sin": -0.8660254037844385,
+        "cos": -0.5000000000000004
+      },
+      {
+        "month": 9,
+        "sin": -1.0,
+        "cos": -1.8369701987210297e-16
+      },
+      {
+        "month": 10,
+        "sin": -0.8660254037844386,
+        "cos": 0.5000000000000001
+      },
+      {
+        "month": 11,
+        "sin": -0.5000000000000004,
+        "cos": 0.8660254037844384
+      },
+      {
+        "month": 12,
+        "sin": -2.4492935982947064e-16,
+        "cos": 1.0
+      }
+    ],
+    "history": {
+      "overall": {
+        "past": 2000,
+        "past_single": 889
+      },
+      "buyer": [
+        {
+          "name": "A",
+          "past": 1333,
+          "past_single": 468
+        },
+        {
+          "name": "B",
+          "past": 667,
+          "past_single": 421
+        }
+      ],
+      "product_category": [
+        {
+          "name": "Bridges",
+          "past": 1000,
+          "past_single": 437
+        },
+        {
+          "name": "Roads",
+          "past": 1000,
+          "past_single": 452
+        }
+      ],
+      "prior_strength": 20
+    }
+  },
+  "cases": [
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A buyer the model has never seen",
+        "log_value": 6.037719066328018,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": 0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 0.0,
+        "buyer_past_single_rate": 0.5,
+        "product_past_single_rate": 0.5
+      },
+      "probability": 0.5170950444827479
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": null,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388,
+        "title_words": 3.0,
+        "buyer_past_tenders": 3.258096538021482,
+        "buyer_past_single_rate": 0.35555555555555557,
+        "product_past_single_rate": 0.41025641025641024
+      },
+      "probability": 0.41036451410506375
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.05655575775374,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 3.970291913552122,
+        "buyer_past_single_rate": 0.3020833333333333,
+        "product_past_single_rate": 0.3686440677966102
+      },
+      "probability": 0.41027717510555234
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.236276466511761,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844385,
+        "month_cos": -0.5000000000000004,
+        "title_words": 3.0,
+        "buyer_past_tenders": 3.713572066704308,
+        "buyer_past_single_rate": 0.5,
+        "product_past_single_rate": 0.34177215189873417
+      },
+      "probability": 0.43167639744424663
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.153915640164091,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.0,
+        "month_cos": 6.123233995736766e-17,
+        "title_words": 3.0,
+        "buyer_past_tenders": 4.663439094112067,
+        "buyer_past_single_rate": 0.309,
+        "product_past_single_rate": 0.380050505050505
+      },
+      "probability": 0.41027717510555234
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.8009394405087855,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -1.0,
+        "month_cos": -1.8369701987210297e-16,
+        "title_words": 3.0,
+        "buyer_past_tenders": 4.890349128221754,
+        "buyer_past_single_rate": 0.32697368421052636,
+        "product_past_single_rate": 0.3840336134453782
+      },
+      "probability": 0.4436289380765919
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.389074619940157,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844387,
+        "month_cos": -0.4999999999999998,
+        "title_words": 3.0,
+        "buyer_past_tenders": 4.394449154672439,
+        "buyer_past_single_rate": 0.49833333333333335,
+        "product_past_single_rate": 0.38729016786570747
+      },
+      "probability": 0.437847950254504
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.135505635388529,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.5000000000000004,
+        "month_cos": 0.8660254037844384,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.225746673713202,
+        "buyer_past_single_rate": 0.3205574912891986,
+        "product_past_single_rate": 0.3755615453728661
+      },
+      "probability": 0.33948749350866725
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.104370528591142,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": -0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.3612921657094255,
+        "buyer_past_single_rate": 0.32219827586206895,
+        "product_past_single_rate": 0.3784916201117318
+      },
+      "probability": 0.3379826384714596
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 5.587439279984178,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -2.4492935982947064e-16,
+        "month_cos": 1.0,
+        "title_words": 3.0,
+        "buyer_past_tenders": 4.795790545596741,
+        "buyer_past_single_rate": 0.5047619047619047,
+        "product_past_single_rate": 0.37018425460636517
+      },
+      "probability": 0.5714548350010353
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.891867948702731,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.2246467991473532e-16,
+        "month_cos": -1.0,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.583496308781699,
+        "buyer_past_single_rate": 0.3259649122807018,
+        "product_past_single_rate": 0.37397260273972605
+      },
+      "probability": 0.3901042715734587
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.224752214412025,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": 0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.680172609017068,
+        "buyer_past_single_rate": 0.3165792540792541,
+        "product_past_single_rate": 0.37980220616203875
+      },
+      "probability": 0.33523269811094164
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.1641286984018,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.081404364984463,
+        "buyer_past_single_rate": 0.538425925925926,
+        "product_past_single_rate": 0.38963963963963966
+      },
+      "probability": 0.46528785175420956
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.102807470893704,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.846438775057725,
+        "buyer_past_single_rate": 0.31190727081138037,
+        "product_past_single_rate": 0.39729804245933276
+      },
+      "probability": 0.41027717510555234
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.7442829825622415,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -1.0,
+        "month_cos": -1.8369701987210297e-16,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.921578419643816,
+        "buyer_past_single_rate": 0.31878644314868804,
+        "product_past_single_rate": 0.40121834687052077
+      },
+      "probability": 0.46085477791577023
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 5.65295096788004,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.0,
+        "month_cos": 6.123233995736766e-17,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.303304908059076,
+        "buyer_past_single_rate": 0.5593939393939393,
+        "product_past_single_rate": 0.3983281086729362
+      },
+      "probability": 0.5796785951115131
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.836149355369955,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.054439346269371,
+        "buyer_past_single_rate": 0.31474719101123594,
+        "product_past_single_rate": 0.3984144542772861
+      },
+      "probability": 0.39197063951878813
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.653218978178366,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844387,
+        "month_cos": -0.4999999999999998,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.115892125483034,
+        "buyer_past_single_rate": 0.32895064805583246,
+        "product_past_single_rate": 0.3990660330984761
+      },
+      "probability": 0.4838215215873716
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.1322120234290685,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.5000000000000004,
+        "month_cos": 0.8660254037844384,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.484796933490655,
+        "buyer_past_single_rate": 0.5777777777777778,
+        "product_past_single_rate": 0.3937261800058634
+      },
+      "probability": 0.4769405675721118
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.778475805619612,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": -0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.226536669287466,
+        "buyer_past_single_rate": 0.32245614035087716,
+        "product_past_single_rate": 0.3917029415644374
+      },
+      "probability": 0.4513231717434779
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.779160288600963,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -2.4492935982947064e-16,
+        "month_cos": 1.0,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.278521424165844,
+        "buyer_past_single_rate": 0.32667572463768113,
+        "product_past_single_rate": 0.3945704057279236
+      },
+      "probability": 0.4513883669763314
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 5.723434653210267,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.638354669333745,
+        "buyer_past_single_rate": 0.5915079365079365,
+        "product_past_single_rate": 0.40649745091658535
+      },
+      "probability": 0.5524211558291323
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.868426689570735,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": 0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.373319789577012,
+        "buyer_past_single_rate": 0.3311419984973704,
+        "product_past_single_rate": 0.4037928302634185
+      },
+      "probability": 0.41400187053683035
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.816319109467038,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844385,
+        "month_cos": -0.5000000000000004,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.418364935936212,
+        "buyer_past_single_rate": 0.32488304898183823,
+        "product_past_single_rate": 0.4015158391576654
+      },
+      "probability": 0.4356449507132925
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 5.236228619890176,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.771441123130016,
+        "buyer_past_single_rate": 0.6012254901960784,
+        "product_past_single_rate": 0.4056446225784903
+      },
+      "probability": 0.5796785951115131
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.355170573513006,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -1.0,
+        "month_cos": -1.8369701987210297e-16,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.501289670540389,
+        "buyer_past_single_rate": 0.32169343065693434,
+        "product_past_single_rate": 0.4014643545279384
+      },
+      "probability": 0.33523269811094164
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.326970800946044,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.0,
+        "month_cos": 6.123233995736766e-17,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.541029999189903,
+        "buyer_past_single_rate": 0.32646391529818497,
+        "product_past_single_rate": 0.41083916083916083
+      },
+      "probability": 0.4042357029504363
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.053960731786263,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.8888779583328805,
+        "buyer_past_single_rate": 0.6038499025341131,
+        "product_past_single_rate": 0.4158550321341019
+      },
+      "probability": 0.5222090292683336
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.8119110647866,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": -0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.61472560020376,
+        "buyer_past_single_rate": 0.3380018674136321,
+        "product_past_single_rate": 0.4224031581544535
+      },
+      "probability": 0.4466522293411271
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.477123301434574,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.5000000000000004,
+        "month_cos": 0.8660254037844384,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.650279048587422,
+        "buyer_past_single_rate": 0.33653343782654127,
+        "product_past_single_rate": 0.42326290944677913
+      },
+      "probability": 0.457545818654544
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 5.60195045012212,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.2246467991473532e-16,
+        "month_cos": -1.0,
+        "title_words": 3.0,
+        "buyer_past_tenders": 5.993961427306569,
+        "buyer_past_single_rate": 0.5964285714285714,
+        "product_past_single_rate": 0.41922455573505657
+      },
+      "probability": 0.5559143347907134
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.061887747018068,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -2.4492935982947064e-16,
+        "month_cos": 1.0,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.716594773520978,
+        "buyer_past_single_rate": 0.33546478335560226,
+        "product_past_single_rate": 0.41387753041546776
+      },
+      "probability": 0.34313248109774974
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.196117483248609,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.748759547491679,
+        "buyer_past_single_rate": 0.34011252866972475,
+        "product_past_single_rate": 0.4181762139605463
+      },
+      "probability": 0.33592922524605573
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.198919299990048,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": 0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.089044875446846,
+        "buyer_past_single_rate": 0.5946640316205534,
+        "product_past_single_rate": 0.4190654706118624
+      },
+      "probability": 0.46672069527439264
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.348773906586931,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844385,
+        "month_cos": -0.5000000000000004,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.80903930604298,
+        "buyer_past_single_rate": 0.34993640699523054,
+        "product_past_single_rate": 0.4258815114028444
+      },
+      "probability": 0.33592922524605573
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.767142908090618,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.0,
+        "month_cos": 6.123233995736766e-17,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.838405200847344,
+        "buyer_past_single_rate": 0.34624849939975993,
+        "product_past_single_rate": 0.4250745082455792
+      },
+      "probability": 0.4878560498581374
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.255621458486713,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -1.0,
+        "month_cos": -1.8369701987210297e-16,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.175867270105761,
+        "buyer_past_single_rate": 0.5930833333333334,
+        "product_past_single_rate": 0.4188655841226883
+      },
+      "probability": 0.46174933041089533
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.024667856635534,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844387,
+        "month_cos": -0.4999999999999998,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.893656354602635,
+        "buyer_past_single_rate": 0.3468737394110529,
+        "product_past_single_rate": 0.42109105152583415
+      },
+      "probability": 0.46440681885204405
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.992121921233073,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.920671504248683,
+        "buyer_past_single_rate": 0.34652947776417786,
+        "product_past_single_rate": 0.42441389095331394
+      },
+      "probability": 0.4142306956027435
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.309318049562712,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.49999999999999994,
+        "month_cos": -0.8660254037844387,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.255750041753367,
+        "buyer_past_single_rate": 0.5957027540360874,
+        "product_past_single_rate": 0.42638233689547833
+      },
+      "probability": 0.46174933041089533
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.285241686662732,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.5000000000000004,
+        "month_cos": 0.8660254037844384,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.97166860472579,
+        "buyer_past_single_rate": 0.3480414746543779,
+        "product_past_single_rate": 0.42445054945054944
+      },
+      "probability": 0.3388554391327243
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 6.368594327531163,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.2246467991473532e-16,
+        "month_cos": -1.0,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.996681488176539,
+        "buyer_past_single_rate": 0.34952403930514125,
+        "product_past_single_rate": 0.4239222070409024
+      },
+      "probability": 0.33592922524605573
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 5.537033368571722,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -2.4492935982947064e-16,
+        "month_cos": 1.0,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.329720905522696,
+        "buyer_past_single_rate": 0.6011904761904762,
+        "product_past_single_rate": 0.4257165031321027
+      },
+      "probability": 0.5750118067151294
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.651017436654087,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.4999999999999997,
+        "month_cos": -0.8660254037844388,
+        "title_words": 3.0,
+        "buyer_past_tenders": 7.044032897274685,
+        "buyer_past_single_rate": 0.3526000598862162,
+        "product_past_single_rate": 0.43092044342143554
+      },
+      "probability": 0.45732639643572803
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.718185354646361,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 7.067319848653476,
+        "buyer_past_single_rate": 0.3470675716900549,
+        "product_past_single_rate": 0.4268126200829204
+      },
+      "probability": 0.49098059747899264
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 6.073200378323921,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844385,
+        "month_cos": -0.5000000000000004,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.398594934535208,
+        "buyer_past_single_rate": 0.6141039426523298,
+        "product_past_single_rate": 0.42953693628339984
+      },
+      "probability": 0.5281068279847045
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.583315168752774,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 1.0,
+        "month_cos": 6.123233995736766e-17,
+        "title_words": 3.0,
+        "buyer_past_tenders": 7.111512116496157,
+        "buyer_past_single_rate": 0.34842849659507596,
+        "product_past_single_rate": 0.43002500347270456
+      },
+      "probability": 0.48140513094319437
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.767789897026858,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -1.0,
+        "month_cos": -1.8369701987210297e-16,
+        "title_words": 3.0,
+        "buyer_past_tenders": 7.133295954896068,
+        "buyer_past_single_rate": 0.34889769838083773,
+        "product_past_single_rate": 0.4304461651099328
+      },
+      "probability": 0.46085477791577023
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "B",
+        "log_value": 5.993865113609222,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": 0.8660254037844387,
+        "month_cos": -0.4999999999999998,
+        "title_words": 3.0,
+        "buyer_past_tenders": 6.46302945692067,
+        "buyer_past_single_rate": 0.6194286616161616,
+        "product_past_single_rate": 0.43189266258086484
+      },
+      "probability": 0.560896488568397
+    },
+    {
+      "features": {
+        "category": "Works",
+        "product_category": "Bridges",
+        "tender_type": "Open Tender",
+        "buyer": "A",
+        "log_value": 5.864687088377196,
+        "value_missing": 0.0,
+        "bid_validity_days": 180.0,
+        "month_sin": -0.8660254037844386,
+        "month_cos": 0.5000000000000001,
+        "title_words": 3.0,
+        "buyer_past_tenders": 7.174724309836376,
+        "buyer_past_single_rate": 0.35006546014632267,
+        "product_past_single_rate": 0.4342710056995771
+      },
+      "probability": 0.3923870843695443
+    }
+  ]
+}

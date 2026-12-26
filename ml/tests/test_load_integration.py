@@ -39,6 +39,17 @@ def test_loading_twice_changes_nothing_and_removes_stale_rows(
     assert [d["_id"] for d in db["tenders_assam"].find()] == ["2019_PWD_1_1"]
 
 
+def test_results_are_stored_with_the_tender(db: Database[dict[str, Any]]) -> None:
+    rows = clean(assam_row())
+    results = {"2019_PWD_1_1": {"score": 35.0, "flags": ["R1"]}}
+    extra = {"models": [{"_id": "single_bid", "trees": [[0.5, 1, 2.0, [0.1], [0.2]]]}]}
+    load(db, {"tenders_assam": rows}, results, extra)
+    stored = db["tenders_assam"].find_one({"_id": "2019_PWD_1_1"})
+    assert stored is not None
+    assert (stored["score"], stored["flags"]) == (35.0, ["R1"])
+    assert db["models"].count_documents({}) == 1
+
+
 def test_the_database_refuses_a_row_from_the_wrong_state(db: Database[dict[str, Any]]) -> None:
     wrong = clean(assam_row())
     wrong.rows = pd.DataFrame(wrong.rows).assign(source="hp_health")

@@ -43,6 +43,14 @@ def documents(frame: pd.DataFrame, id_column: str) -> Iterator[Document]:
         yield document
 
 
+def attach(docs: list[Document], results: dict[str, Document]) -> list[Document]:
+    """Add flags and scores to the tenders. Every tender must have them."""
+    missing = [d["_id"] for d in docs if d["_id"] not in results]
+    if missing:
+        raise ValueError(f"{len(missing)} tenders have no results. Run the rules and models again")
+    return [d | results[d["_id"]] for d in docs]
+
+
 def sync(db: Database[Document], name: str, docs: list[Document], run_id: str) -> None:
     """Make a collection match `docs`: replace by _id, then remove rows not in this run."""
     if not docs:
@@ -95,19 +103,30 @@ def summary(cleaned: dict[str, Cleaned]) -> Document:
     }
 
 
-def load(db: Database[Document], cleaned: dict[str, Cleaned]) -> None:
+def load(
+    db: Database[Document],
+    cleaned: dict[str, Cleaned],
+    results: dict[str, Document] | None = None,
+    extra: dict[str, list[Document]] | None = None,
+) -> None:
+    """`results` holds flags and scores by tender ID. `extra` holds other whole collections."""
     started = datetime.now(UTC)
     run_id = uuid4().hex
     rejected: list[Document] = []
     for name, result in cleaned.items():
         id_column = "award_id" if name.startswith("awards") else "tender_id"
-        sync(db, name, list(documents(result.rows, id_column)), run_id)
+        docs = list(documents(result.rows, id_column))
+        if results is not None and name.startswith("tenders"):
+            docs = attach(docs, results)
+        sync(db, name, docs, run_id)
         rejected += [
             {"collection": name, **doc, "_id": f"{name}:{doc['_id']}"}
             for doc in documents(result.rejected, "raw_id")
         ]
     if rejected:
         sync(db, "rejected_rows", rejected, run_id)
+    for name, docs in (extra or {}).items():
+        sync(db, name, docs, run_id)
     db["pipeline_runs"].insert_one(
         {
             "_id": run_id,
@@ -123,10 +142,24 @@ def main() -> None:
     uri = os.environ.get("MONGODB_URI")
     if not dry_run and not uri:
         raise SystemExit("Set MONGODB_URI in .env, or use --dry-run")
+    # Imported here because the model code itself uses prepare() from this file.
+    from tenderlens_ml.ingest import results
+
+    if missing := results.missing_files():
+        raise SystemExit(f"Run the rules and models first. Missing: {', '.join(missing)}")
     cleaned = prepare()
+    extra = {
+        "buyer_rates": results.read_buyer_rates(),
+        "models": results.read_model(cleaned["tenders_assam"].rows),
+    }
+    by_tender = results.read_results()
+    for name, result in cleaned.items():
+        if name.startswith("tenders"):
+            attach(list(documents(result.rows, "tender_id")), by_tender)
     if not dry_run:
         with MongoClient[Document](uri, serverSelectionTimeoutMS=10_000, tz_aware=True) as client:
-            load(client.get_default_database(), cleaned)  # fails if the URI names none
+            db = client.get_default_database()  # fails if the URI names none
+            load(db, cleaned, by_tender, extra)
     for name, counts in summary(cleaned).items():
         print(name, counts)
     print("Checked only, nothing was loaded" if dry_run else "Loaded")

@@ -76,6 +76,12 @@ def past_rate(tenders: pd.DataFrame, group: str) -> tuple[pd.Series, pd.Series]:
     return own["past"], rate
 
 
+def month_position(month: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Month as a point on a circle, so that December is next to January."""
+    angle = 2 * np.pi * month / 12
+    return np.sin(angle), np.cos(angle)
+
+
 def build_features(tenders: pd.DataFrame) -> pd.DataFrame:
     """One row of features per tender, in the same order."""
     value = tenders["estimated_value"]
@@ -86,8 +92,7 @@ def build_features(tenders: pd.DataFrame) -> pd.DataFrame:
     features["log_value"] = np.log10(value)
     features["value_missing"] = value.isna().astype(float)
     features["bid_validity_days"] = tenders["bid_validity_days"].astype(float)
-    features["month_sin"] = np.sin(2 * np.pi * month / 12)
-    features["month_cos"] = np.cos(2 * np.pi * month / 12)
+    features["month_sin"], features["month_cos"] = month_position(month)
     features["title_words"] = tenders["title"].str.split().map(len).astype(float)
     features["buyer_past_tenders"] = np.log1p(buyer_past)
     features["buyer_past_single_rate"] = buyer_rate
