@@ -1,6 +1,6 @@
 # Walkaround
 
-A guided tour in simple English. It grows with each phase. Today there is only a skeleton: no tender data, rules or models yet.
+A guided tour in simple English. It grows with each phase. Today it covers the skeleton and the data check. There are no rules or models yet.
 
 ## The big picture
 There are three parts. The **frontend** is what people see. The **backend** answers its requests. The **ML package** will prepare the data and compute flags and scores. The backend and ML package never call each other: they will share a database.
@@ -41,16 +41,25 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 - *What does the proxy in `vite.config.ts` do?* In development it sends `/api` requests to the backend on port 4000.
 
 ## ML package (`ml/`)
-**What it does:** so far, only defines where the data folders are.
+**What it does:** downloads the two datasets, reads them into tables and measures their quality.
 
 **Why it exists:** production logic belongs in tested modules, not notebooks.
 
-**How to run it:** `uv sync`, then `uv run python -m pytest` inside `ml/`.
+**How to run it:** inside `ml/`, run `uv sync`, then `uv run python -m tenderlens_ml.ingest.download`, then `uv run python -m tenderlens_ml.validate.profile`. Tests: `uv run python -m pytest`.
 
-**Real example:** `paths.RAW_DIR` points to `data/raw` from anywhere in the project.
+**Files to know**
+- `ingest/download.py` saves the raw files and records their SHA-256 in `data/manifest.json`.
+- `ingest/assam.py` turns 39,500 small web-page tables into one row per tender.
+- `ingest/hp_health.py` reads the Himachal Pradesh tables.
+- `validate/profile.py` writes `docs/data-profile.json`, the source of the numbers in the data report.
+
+**Real example:** in some Assam files the column "Bidder Name" lists every bidder. In others it lists only the winner, because the tables come in a different order. Counting it made many tenders look as if they had one bid. "Submitted Date" appears only in the bidder table, so the code counts that instead. A test covers both orders.
 
 **Interview questions**
 - *Why Python as well as Node?* The strongest data libraries are in Python. The API does not need them.
+- *How did you know the bid counts were right?* 87 tenders appear in two independent places. The counts agree for 85 of them. The same check showed that the publisher's 2022-23 counts were wrong, so I did not use those.
+- *Why store a SHA-256?* It is a fingerprint of the file. If the file changes, the download step stops instead of quietly giving different results.
+- *Why keep missing and zero apart?* Zero means nobody bid. Missing means we do not know. Mixing them would give a wrong single-bid rate.
 - *What is a lock file for?* It records exact versions, so everyone gets the same install.
 
 ## Checks

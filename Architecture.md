@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 0. Boxes marked "planned" do not exist yet.
+Status: Phase 1. Boxes marked "planned" do not exist yet.
 
 ## System
 ```mermaid
@@ -36,7 +36,7 @@ No collections yet. They are designed in Phase 2, after the Phase 1 data report.
 Errors are always `{ "error": { "code", "message" } }`.
 
 ## ML pipeline
-Not built yet. It arrives in Phase 4.
+Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements). Models arrive in Phase 4.
 
 ## Key decisions
 | Decision | Why | Rejected |
@@ -45,7 +45,7 @@ Not built yet. It arrives in Phase 4.
 | Python for data and ML | The ML libraries are there; it only shares a database with the API | ML in Node |
 | DuckDB for SQL analysis | Real SQL with window functions, on files, with no server | MongoDB aggregations only |
 | Separate collections per state | They are different markets with different fields and licences | One mixed collection |
-| Assam raw file, not the OCDS-mapped one | The mapped file changes the meaning of tender types | OCDS-mapped file |
+| Assam raw file, plus publisher bid counts for 2016-21 | The raw file is complete but lacks early bid counts; the publisher counts match it for 85 of 87 shared tenders | Publisher file alone: its 2022-23 counts are wrong |
 | `ml/src/tenderlens_ml/` | Tests run against the installed package, not loose folders | Top-level `ml/ingest/` |
 | Python 3.14 | Signed build already installed, and Smart App Control allows it | uv's Python 3.12, which is unsigned and blocked |
 | TypeScript 6.0 | `typescript-eslint` does not support 7 yet | TypeScript 7 |
@@ -55,4 +55,4 @@ Not built yet. It arrives in Phase 4.
 
 **Frontend:** `react`, `react-dom`, `tailwindcss`, `vite`. Added by shadcn/ui: `shadcn` (base styles), `@base-ui/react` (accessible primitives), `class-variance-authority` and `cn` (class names), `lucide-react` (icons), `tw-animate-css` (animations), `@fontsource-variable/geist` (font). Dev: `vitest`, `jsdom` and Testing Library (tests), ESLint with the React hooks rules, `prettier`.
 
-**ML:** no runtime dependencies yet. Dev: `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).
+**ML:** `pandas` (tables). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).

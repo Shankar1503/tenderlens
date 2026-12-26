@@ -1,0 +1,309 @@
+{
+  "assam": {
+    "raw_files_without_copies": 39500,
+    "duplicate_tender_ids": 89,
+    "tenders": 39411,
+    "published_from": "2016-04-05 10:00:00",
+    "published_to": "2023-05-16 11:39:00",
+    "bid_count_source": {
+      "publisher_count": 30203,
+      "bidder_list": 6790,
+      "None": 2418
+    },
+    "bid_count_check": {
+      "tenders_with_both": 87,
+      "equal": 85
+    },
+    "bids_by_fiscal_year": {
+      "2016": {
+        "tenders": 1625,
+        "count_missing": 0,
+        "zero_bids": 155,
+        "positive_bids": 1470,
+        "single_bid": 155,
+        "single_bid_pct": 10.5
+      },
+      "2017": {
+        "tenders": 6330,
+        "count_missing": 0,
+        "zero_bids": 692,
+        "positive_bids": 5638,
+        "single_bid": 671,
+        "single_bid_pct": 11.9
+      },
+      "2018": {
+        "tenders": 9531,
+        "count_missing": 0,
+        "zero_bids": 1352,
+        "positive_bids": 8179,
+        "single_bid": 1531,
+        "single_bid_pct": 18.7
+      },
+      "2019": {
+        "tenders": 6017,
+        "count_missing": 0,
+        "zero_bids": 880,
+        "positive_bids": 5137,
+        "single_bid": 637,
+        "single_bid_pct": 12.4
+      },
+      "2020": {
+        "tenders": 6783,
+        "count_missing": 0,
+        "zero_bids": 604,
+        "positive_bids": 6179,
+        "single_bid": 644,
+        "single_bid_pct": 10.4
+      },
+      "2021": {
+        "tenders": 746,
+        "count_missing": 91,
+        "zero_bids": 0,
+        "positive_bids": 655,
+        "single_bid": 18,
+        "single_bid_pct": 2.7
+      },
+      "2022": {
+        "tenders": 8096,
+        "count_missing": 2129,
+        "zero_bids": 0,
+        "positive_bids": 5967,
+        "single_bid": 435,
+        "single_bid_pct": 7.3
+      },
+      "2023": {
+        "tenders": 283,
+        "count_missing": 198,
+        "zero_bids": 0,
+        "positive_bids": 85,
+        "single_bid": 3,
+        "single_bid_pct": 3.5
+      }
+    },
+    "bid_count_quantiles": {
+      "p0": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "p95": 8.0,
+      "p99": 15.0,
+      "p100": 1410.0
+    },
+    "single_bid_pct_by_status": {
+      "Active": 12.6,
+      "Cancelled": 33.8,
+      "Completed": 7.5
+    },
+    "completed_single_bid_pct": 7.5,
+    "missing": {
+      "estimated_value": 3497,
+      "listed_bids": 32621,
+      "published_count": 9121,
+      "status": 9121,
+      "stage": 9121,
+      "bid_count": 2418,
+      "bid_count_source": 2418
+    },
+    "bidding_window_days": {
+      "p0": -2166.2,
+      "p1": 4.8,
+      "p5": 5.2,
+      "p25": 9.1,
+      "p50": 14.2,
+      "p75": 20.8,
+      "p95": 36.1,
+      "p99": 64.1,
+      "p100": 1103.2
+    },
+    "bidding_window_negative": 19,
+    "bidding_window_over_180": 35,
+    "bid_validity_days_top": {
+      "180.0": 28210,
+      "90.0": 5575,
+      "365.0": 1727,
+      "120.0": 1571,
+      "60.0": 765
+    },
+    "bid_validity_window_correlation": 0.023,
+    "estimated_value_zero": 1884,
+    "estimated_value_quantiles_above_zero": {
+      "p0": 1.0,
+      "p1": 200000.0,
+      "p5": 1945000.0,
+      "p25": 5125213.5,
+      "p50": 9836462.0,
+      "p75": 20807945.0,
+      "p95": 108875904.5,
+      "p99": 500119100.0,
+      "p100": 20000000000.0
+    },
+    "value_present_pct_by_fiscal_year": {
+      "2016": 91.0,
+      "2017": 91.8,
+      "2018": 93.6,
+      "2019": 86.9,
+      "2020": 72.2,
+      "2021": 82.2,
+      "2022": 84.4,
+      "2023": 89.8
+    },
+    "tender_type": {
+      "Open Tender": 38857,
+      "Limited": 369,
+      "Open Limited": 120,
+      "Global Tenders": 40,
+      "Single": 21,
+      "Auction": 4
+    },
+    "category": {
+      "Works": 33242,
+      "Goods": 4456,
+      "Services": 1713
+    },
+    "top_level_buyers": 106,
+    "largest_buyers": {
+      "Public Works Roads Department": 11773,
+      "Bodoland Territorial Council-PWD": 3221,
+      "Public Works Building and NH Department": 3078,
+      "Bodoland Territorial Council": 2499,
+      "Department of Water Resources": 2466
+    },
+    "tenders_sharing_buyer_and_title": 8909,
+    "tenders_with_award": 3610
+  },
+  "hp_health": {
+    "tenders": 3791,
+    "duplicate_tender_ids": 0,
+    "published_from": "2012-05-01 17:00:00+00:00",
+    "published_to": "2020-07-02 17:00:00+00:00",
+    "bids_by_fiscal_year": {
+      "2012": {
+        "tenders": 4,
+        "count_missing": 0,
+        "zero_bids": 0,
+        "positive_bids": 4,
+        "single_bid": 1,
+        "single_bid_pct": 25.0
+      },
+      "2013": {
+        "tenders": 13,
+        "count_missing": 0,
+        "zero_bids": 0,
+        "positive_bids": 13,
+        "single_bid": 0,
+        "single_bid_pct": 0.0
+      },
+      "2014": {
+        "tenders": 3,
+        "count_missing": 0,
+        "zero_bids": 0,
+        "positive_bids": 3,
+        "single_bid": 0,
+        "single_bid_pct": 0.0
+      },
+      "2015": {
+        "tenders": 33,
+        "count_missing": 0,
+        "zero_bids": 0,
+        "positive_bids": 33,
+        "single_bid": 2,
+        "single_bid_pct": 6.1
+      },
+      "2016": {
+        "tenders": 478,
+        "count_missing": 4,
+        "zero_bids": 0,
+        "positive_bids": 474,
+        "single_bid": 23,
+        "single_bid_pct": 4.9
+      },
+      "2017": {
+        "tenders": 2079,
+        "count_missing": 5,
+        "zero_bids": 0,
+        "positive_bids": 2074,
+        "single_bid": 91,
+        "single_bid_pct": 4.4
+      },
+      "2018": {
+        "tenders": 761,
+        "count_missing": 11,
+        "zero_bids": 0,
+        "positive_bids": 750,
+        "single_bid": 9,
+        "single_bid_pct": 1.2
+      },
+      "2019": {
+        "tenders": 376,
+        "count_missing": 0,
+        "zero_bids": 0,
+        "positive_bids": 376,
+        "single_bid": 2,
+        "single_bid_pct": 0.5
+      },
+      "2020": {
+        "tenders": 44,
+        "count_missing": 0,
+        "zero_bids": 0,
+        "positive_bids": 44,
+        "single_bid": 0,
+        "single_bid_pct": 0.0
+      }
+    },
+    "missing_pct": {
+      "award_date": 0.5,
+      "tender_numberOfTenderers": 0.5,
+      "tender_description": 0.0,
+      "tender_value_amount": 0.1,
+      "tender_bidOpening_address_streetAddress": 0.1,
+      "tender_contractPeriod_durationInDays": 1.8,
+      "tender_enquiryPeriod_endDate": 79.7,
+      "tender_enquiryPeriod_startDate": 79.7,
+      "tender_classification_id": 64.2,
+      "tender_classification_scheme": 64.1,
+      "tender_classification_description": 64.2,
+      "tender_value_currency": 87.9
+    },
+    "bidding_window_days": {
+      "p0": 5.0,
+      "p1": 5.2,
+      "p5": 6.4,
+      "p25": 12.0,
+      "p50": 16.8,
+      "p75": 21.0,
+      "p95": 26.2,
+      "p99": 33.7,
+      "p100": 69.9
+    },
+    "tender_type": {
+      "limited": 3788,
+      "open": 3
+    },
+    "category": {
+      "works": 3670,
+      "goods": 72,
+      "services": 49
+    },
+    "tender_currency": {
+      "nan": 3334,
+      "INR": 457
+    },
+    "buyers": 114,
+    "awards": 4211,
+    "award_currency": {
+      "INR": 4210,
+      "USD": 1
+    },
+    "award_value_zero": 126,
+    "supplier_spellings": 1858,
+    "suppliers_after_basic_cleaning": 1730,
+    "largest_buyers_by_awards": {
+      "PWD": 2133,
+      "HP Irrigation and Public Health||Hamirpur Circle,Irrigation and Public Health,HP||Barsar,Irrigation and Public Health,HP": 199,
+      "Directorate of Urban Development||Urban Development - UDDHP||Municipal Council Solan - UDDHP": 143
+    },
+    "buyers_with_10_or_more_awards": 47
+  }
+}

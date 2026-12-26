@@ -4,11 +4,14 @@ version = "0.1.0"
 description = "Data pipeline, rules and models for TenderLens"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
-dependencies = []
+dependencies = [
+    "pandas>=3.1.2",
+]
 
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
+    "pandas-stubs>=3.1.2.261202",
     "pre-commit>=4.7.0",
     "pre-commit-hooks>=6.0.0",
     "pytest>=9.2.0",
@@ -25,6 +28,9 @@ packages = ["src/tenderlens_ml"]
 [tool.ruff]
 line-length = 100
 
+[tool.ruff.lint.per-file-ignores]
+"src/tenderlens_ml/ingest/download.py" = ["E501"]  # long URLs
+
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N", "SIM"]
 
@@ -38,3 +44,6 @@ testpaths = ["tests"]
 # Pure-Python mypy: Windows Smart App Control blocks the unsigned compiled wheel.
 [tool.uv]
 no-binary-package = ["mypy"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["tenderlens_ml"]

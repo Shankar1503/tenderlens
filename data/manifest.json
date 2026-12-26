@@ -1,0 +1,26 @@
+{
+  "assam": {
+    "url": "https://raw.githubusercontent.com/CivicDataLab/assam-tenders-data/main/data/RawData/raw_data_fy_2016_2022.zip",
+    "path": "raw/assam/raw_data_fy_2016_2022.zip",
+    "licence": "ODbL-1.0",
+    "downloaded_at": "2026-12-26",
+    "bytes": 72245382,
+    "sha256": "a61ef0437b3867a133a650fd3addb0c2d6437f0f99c6d21ddfb5917e1f2a716c"
+  },
+  "assam_mapped_v2": {
+    "url": "https://raw.githubusercontent.com/CivicDataLab/assam-tenders-data/main/data/ProcessedData/ocds-mapped-data/v2/ocds_mapped_data_fiscal_year_2016_2022_v2.csv",
+    "path": "raw/assam/ocds_mapped_data_fiscal_year_2016_2022_v2.csv",
+    "licence": "ODbL-1.0",
+    "downloaded_at": "2026-12-26",
+    "bytes": 19176159,
+    "sha256": "01a3ab8b7dcd3023e10f2e14cf7685d16825932feb88a363d69bc1177af4a77e"
+  },
+  "hp_health": {
+    "url": "https://data.open-contracting.org/en/publication/77/download?name=full.csv.tar.gz",
+    "path": "raw/hp_health/full.csv.tar.gz",
+    "licence": "CC-BY-4.0",
+    "downloaded_at": "2026-12-26",
+    "bytes": 1022814,
+    "sha256": "70fa05faac8b46ca0eb849bce62a7398977648a596a5dda08470dfa74cae42d4"
+  }
+}
