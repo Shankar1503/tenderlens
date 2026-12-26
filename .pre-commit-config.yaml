@@ -1,0 +1,36 @@
+# Local hooks only: they use the locked project tools, and Smart App Control on
+# Windows blocks the separate environments that remote hooks would create.
+repos:
+  - repo: local
+    hooks:
+      - id: large-files
+        name: no files over 1 MB
+        entry: uv run --project ml python -m pre_commit_hooks.check_added_large_files --maxkb=1000
+        language: system
+      - id: private-keys
+        name: no private keys
+        entry: uv run --project ml python -m pre_commit_hooks.detect_private_key
+        language: system
+        types: [text]
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --project ml ruff check --config ml/pyproject.toml
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --project ml ruff format --check --config ml/pyproject.toml
+        language: system
+        types: [python]
+      - id: backend-lint
+        name: backend lint
+        entry: npm --prefix backend run lint
+        language: system
+        files: ^backend/
+        pass_filenames: false
+      - id: frontend-lint
+        name: frontend lint
+        entry: npm --prefix frontend run lint
+        language: system
+        files: ^frontend/
+        pass_filenames: false
