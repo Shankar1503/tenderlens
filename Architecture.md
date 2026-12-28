@@ -45,7 +45,7 @@ flowchart LR
 - A missing value is always `null`. A corrected value is named in `quality_issues`.
 - Times are stored in UTC. Both sources use Indian time.
 
-**Row counts, checked on 2026-12-26 with `--dry-run`**
+**Row counts, loaded into MongoDB Atlas on 2026-12-28.** Loading twice gave the same documents. The data takes about 71 MB of the free 512 MB.
 
 | Collection | Raw rows | Loaded | Rejected |
 |---|---|---|---|
@@ -67,6 +67,16 @@ flowchart LR
 | PUT, DELETE | `/tenders/{source}/{id}/reviews/{ruleId}` | Review a flag, signed-in analysts only |
 
 All paths start with `/api/v1`. Full documentation is at `/api/v1/docs`, built from the same Zod schemas that check the input.
+
+**Speed on the full data (2026-12-28):** the API ran on the development laptop with the database on Atlas, 14 ms away. Each address was called 6 times.
+
+| Request | Slowest answer |
+|---|---|
+| Tender lists: 14 mixes of filter, sort and page | 155 ms |
+| One tender | 54 ms |
+| Assam overview, first visit after a load | 1,263 ms |
+| Assam overview, later visits | 34 ms |
+| CSV of all 39,409 Assam tenders | 3.3 s |
 
 **Layers:** `api/` (routes) calls `services/` (logic and queries), which uses `db/`. `schemas/` holds the input rules.
 
@@ -97,6 +107,7 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 | Model exported as plain data and run in Node | No second server. Node and Python agree on 3,000 real tenders | A Python service, or ONNX |
 | Predictor effects follow the path through each tree | Short code that always adds up to the prediction. Saved predictions use SHAP values, so the two can differ | SHAP in Node |
 | Session cookie, with a hashed token in MongoDB | Scripts cannot read it, and signing out works at once | JWT in browser storage |
+| Loading reads only saved files | It works without scikit-learn, which Windows can block | Reading the fitted model while loading |
 | Accounts created by a command | Only the owner should add analysts | Public sign-up |
 | Title search checks each word | Easy to explain, and finds parts of words | MongoDB text index |
 | Summaries kept in memory until the next load | The data changes only when the pipeline runs | Recalculating on every visit |

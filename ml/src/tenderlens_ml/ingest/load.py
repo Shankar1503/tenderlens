@@ -15,7 +15,7 @@ import pandas as pd
 from pymongo import MongoClient, ReplaceOne
 from pymongo.database import Database
 
-from tenderlens_ml.ingest import assam, hp_health
+from tenderlens_ml.ingest import assam, hp_health, results
 from tenderlens_ml.validate.clean import Cleaned, clean_assam, clean_hp_awards, clean_hp_tenders
 from tenderlens_ml.validate.schemas import AWARDS, TENDERS
 
@@ -106,18 +106,18 @@ def summary(cleaned: dict[str, Cleaned]) -> Document:
 def load(
     db: Database[Document],
     cleaned: dict[str, Cleaned],
-    results: dict[str, Document] | None = None,
+    by_tender: dict[str, Document] | None = None,
     extra: dict[str, list[Document]] | None = None,
 ) -> None:
-    """`results` holds flags and scores by tender ID. `extra` holds other whole collections."""
+    """`by_tender` holds flags and scores by tender ID. `extra` holds other whole collections."""
     started = datetime.now(UTC)
     run_id = uuid4().hex
     rejected: list[Document] = []
     for name, result in cleaned.items():
         id_column = "award_id" if name.startswith("awards") else "tender_id"
         docs = list(documents(result.rows, id_column))
-        if results is not None and name.startswith("tenders"):
-            docs = attach(docs, results)
+        if by_tender is not None and name.startswith("tenders"):
+            docs = attach(docs, by_tender)
         sync(db, name, docs, run_id)
         rejected += [
             {"collection": name, **doc, "_id": f"{name}:{doc['_id']}"}
@@ -142,15 +142,12 @@ def main() -> None:
     uri = os.environ.get("MONGODB_URI")
     if not dry_run and not uri:
         raise SystemExit("Set MONGODB_URI in .env, or use --dry-run")
-    # Imported here because the model code itself uses prepare() from this file.
-    from tenderlens_ml.ingest import results
-
     if missing := results.missing_files():
         raise SystemExit(f"Run the rules and models first. Missing: {', '.join(missing)}")
     cleaned = prepare()
     extra = {
         "buyer_rates": results.read_buyer_rates(),
-        "models": results.read_model(cleaned["tenders_assam"].rows),
+        "models": results.read_model(),
     }
     by_tender = results.read_results()
     for name, result in cleaned.items():

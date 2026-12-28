@@ -1,7 +1,11 @@
 """Save the single-bid probability and its main reasons for tenders after the training years.
 
+Also saves the model as plain JSON, which the loader sends to MongoDB for the API.
+
 Run from ml/, after train --final:  uv run python -m tenderlens_ml.models.predict
 """
+
+import json
 
 import joblib
 import pandas as pd
@@ -9,6 +13,8 @@ import pandas as pd
 from tenderlens_ml.evaluate.explain import shap_values
 from tenderlens_ml.features.publication import FEATURES, build_features
 from tenderlens_ml.ingest.load import prepare
+from tenderlens_ml.ingest.results import MODEL_JSON
+from tenderlens_ml.models.export import model_document
 from tenderlens_ml.models.train import MODEL_FILE, TEST
 from tenderlens_ml.paths import PROCESSED_DIR
 
@@ -31,6 +37,8 @@ def main() -> None:
         }
     )
     result.to_json(PROCESSED_DIR / "predictions.jsonl", orient="records", lines=True)
+    document = model_document(model, tenders, result, TEST)
+    (PROCESSED_DIR / MODEL_JSON).write_text(json.dumps(document), encoding="utf-8")
     print("Predictions saved:", len(result))
 
 

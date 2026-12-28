@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 5 (Backend). The API is written. It still needs a CI run with MongoDB, the full load, and the 500 ms speed check.
+**Current phase:** 6 (Frontend). Phases 0 to 5 are done, except for the title comparison, which waits for labels.
 
 ## Done
 - 2026-12-26: Phase 0. Skeletons, docs, commit hooks and CI. CI passed.
@@ -9,15 +9,16 @@
 - 2026-12-26: Phase 3. 9 SQL queries, rules R1 to R4, R6 and R7, adjusted buyer rates, `docs/analysis.md`.
 - 2026-12-26: Phase 4. Single-bid model (weak: test ROC-AUC 0.61), anomaly model, TF-IDF similar titles, priority score, `docs/model-card.md`. The test year has been used and must not be used for tuning.
 - 2026-12-26: Phase 5 code. API for tenders, buyers, suppliers, overview and predictions, sign-in, reviews and OpenAPI documentation. Node and Python predictions agree on 3,000 real tenders.
+- 2026-12-28: Phases 2 and 5 finished on MongoDB Atlas. The full data was loaded twice with identical results. Tender lists answer in under 160 ms.
 
 ## Next 3 tasks
-1. Owner creates a free MongoDB Atlas database and puts its address in `MONGODB_URI` in `.env`.
-2. Run `npm run migrate`, load the full data twice, confirm the counts do not change, and check that lists answer in under 500 ms.
-3. Owner fills the `similar` column (1 or 0) in `data/labels/title_pairs.csv`, and reviews `data/processed/anomaly_top50.csv`. Then Phase 6: the frontend.
+1. Phase 6: the seven pages of the frontend.
+2. Owner fills the `similar` column (1 or 0) in `data/labels/title_pairs.csv`, and reviews `data/processed/anomaly_top50.csv`.
+3. Owner changes the Atlas password before deployment, and gives the website's user only the rights it needs.
 
 ## Blockers
-- **The full load and the speed check need MongoDB.** Smart App Control blocks `mongod.exe` on this machine, because MongoDB does not sign it. Atlas, WSL or Docker would work.
-- **The sentence-transformer needs Linux (WSL or Docker) and the labels.** Smart App Control also blocks PyTorch.
+- **scikit-learn no longer runs on this Windows machine.** Smart App Control started to block it on 2026-12-28. Training and 3 ML test files need Linux (CI, WSL or Docker). Loading data and the API are not affected.
+- **The sentence-transformer needs Linux and the labels.** Smart App Control also blocks PyTorch.
 
 ## Decisions
 - 2026-12-26: MERN replaces FastAPI and PostgreSQL. Python stays for ML. DuckDB runs the SQL analysis.
@@ -29,7 +30,7 @@
 - 2026-12-26: the model runs in Node from exported data, so there is no Python server. Month values are exported, because the trees split on their last digit.
 - Later: Playwright in Phase 6, Docker Compose when MongoDB is first needed.
 
-## Last test results (2026-12-26, local, Windows)
-- ML: Ruff and mypy pass. 57 tests passed, 3 skipped (need MongoDB).
-- Backend: lint, types and build pass. 21 tests passed, 15 skipped (need MongoDB).
+## Last test results (2026-12-28, local, Windows)
+- ML: Ruff and mypy pass. 43 tests passed, 3 of them on Atlas. `test_metrics`, `test_models` and `test_results` are blocked here and run in CI.
+- Backend: lint, types and build pass. All 36 tests passed, 15 of them on Atlas.
 - Frontend: unchanged since Phase 0, when 1 test passed.

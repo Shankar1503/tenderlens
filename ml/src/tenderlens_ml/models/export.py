@@ -108,3 +108,22 @@ def export_model(model: Pipeline, tenders: pd.DataFrame) -> dict[str, Any]:
 def score_scale(probabilities: pd.Series) -> list[float]:
     """The 0th to 100th percentiles, to say how a prediction compares with real tenders."""
     return [round(float(v), 5) for v in np.quantile(probabilities, np.linspace(0, 1, 101))]
+
+
+def model_document(
+    model: Pipeline, tenders: pd.DataFrame, predictions: pd.DataFrame, year: int
+) -> dict[str, Any]:
+    """The exported model, with real results from `year` to put a prediction in context."""
+    known = tenders.loc[
+        tenders["fiscal_year"].eq(year) & (tenders["bid_count"] > 0), ["tender_id", "bid_count"]
+    ].merge(predictions, on="tender_id")
+    return {
+        "_id": "single_bid",
+        "compared_with": {
+            "fiscal_year": year,
+            "tenders": len(known),
+            "single_bid_rate": round(float(known["bid_count"].eq(1).mean()), 4),
+            "percentiles": score_scale(known["single_bid_probability"]),
+        },
+        **export_model(model, tenders),
+    }

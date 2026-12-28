@@ -1,25 +1,30 @@
 """Read the saved flags, scores and predictions, ready to be loaded with the tenders.
 
 They are stored inside each tender document, so the site needs one query to filter, sort and
-show tenders by score.
+show tenders by score. Only saved files are read, so loading needs no machine learning library.
 """
 
+import json
 from typing import Any
 
-import joblib
 import pandas as pd
 
-from tenderlens_ml.models.export import export_model, score_scale
-from tenderlens_ml.models.train import MODEL_FILE, TEST
 from tenderlens_ml.paths import PROCESSED_DIR
 
 Document = dict[str, Any]
-FILES = ("flags.jsonl", "scores.csv", "similar.csv", "predictions.jsonl", "buyer_rates.csv")
+MODEL_JSON = "single_bid_model.json"
+FILES = (
+    "flags.jsonl",
+    "scores.csv",
+    "similar.csv",
+    "predictions.jsonl",
+    "buyer_rates.csv",
+    MODEL_JSON,
+)
 
 
 def missing_files() -> list[str]:
-    names = [name for name in FILES if not (PROCESSED_DIR / name).exists()]
-    return names + ([] if MODEL_FILE.exists() else [MODEL_FILE.name])
+    return [name for name in FILES if not (PROCESSED_DIR / name).exists()]
 
 
 def combine(
@@ -79,20 +84,5 @@ def read_buyer_rates() -> list[Document]:
     ]
 
 
-def read_model(tenders: pd.DataFrame) -> list[Document]:
-    """The model as one document, with the numbers needed to put a prediction in context."""
-    predictions = pd.read_json(PROCESSED_DIR / "predictions.jsonl", lines=True)
-    test = tenders.loc[
-        tenders["fiscal_year"].eq(TEST) & (tenders["bid_count"] > 0), ["tender_id", "bid_count"]
-    ].merge(predictions, on="tender_id")
-    document: Document = {
-        "_id": "single_bid",
-        "compared_with": {
-            "fiscal_year": TEST,
-            "tenders": len(test),
-            "single_bid_rate": round(float(test["bid_count"].eq(1).mean()), 4),
-            "percentiles": score_scale(test["single_bid_probability"]),
-        },
-        **export_model(joblib.load(MODEL_FILE), tenders),
-    }
-    return [document]
+def read_model() -> list[Document]:
+    return [json.loads((PROCESSED_DIR / MODEL_JSON).read_text(encoding="utf-8"))]

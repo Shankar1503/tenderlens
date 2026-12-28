@@ -4,7 +4,7 @@ TenderLens will help journalists, auditors and procurement analysts decide which
 
 A flag means "worth a human look". It is not evidence of wrongdoing.
 
-**Status:** Phase 5, API. The API is written, but the full data has not been loaded into MongoDB yet. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
+**Status:** Phase 5, API. The API runs on the full data. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
 
 ## Setup
 You need Node.js 24 and [uv](https://docs.astral.sh/uv/). MongoDB is needed to run the API, but not for the default tests.
