@@ -15,7 +15,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e-server": "tsx --env-file-if-exists=../.env tests/e2e-server.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",

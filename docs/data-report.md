@@ -2,6 +2,8 @@
 
 Measured on 2026-12-26. Unless a line says "one-off check", the number is in [data-profile.json](data-profile.json), which `python -m tenderlens_ml.validate.profile` rebuilds. File sources and SHA-256 values are in `data/manifest.json`.
 
+These counts are from before cleaning. Cleaning later removed 2 test tenders from FY2019, both with bids, so the site shows 39,409 Assam tenders and 26,601 with a known bid count.
+
 ## Recommendation: go, with a changed test year
 Assam has enough reliable single-bid labels for FY2016 to FY2020: 26,603 tenders with a known positive bid count, of which 3,638 (13.7%) had one bid. FY2021 to FY2023 is not comparable (see below), so the main test year should be **FY2020**, not the newest year.
 

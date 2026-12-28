@@ -10,7 +10,8 @@
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "paths": { "@/*": ["./src/*"] }
+    "resolveJsonModule": true,
+    "paths": { "@/*": ["./src/*"], "@docs/*": ["../docs/*"] }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "e2e", "*.ts"]
 }

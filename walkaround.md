@@ -1,6 +1,6 @@
 # Walkaround
 
-A guided tour in simple English. It grows with each phase. Today it covers the data pipeline, the rules, the models and the API. The website itself is still a placeholder.
+A guided tour in simple English. It grows with each phase. It covers the data pipeline, the rules, the models, the API and the website.
 
 ## The big picture
 There are three parts. The **frontend** is what people see. The **backend** answers its requests. The **ML package** prepares the data and computes flags and scores. The backend and ML package never call each other: they share a database.
@@ -34,16 +34,32 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 - *Why a migration and not automatic indexes?* The change is written down, runs once, and happens when I choose.
 
 ## Frontend (`frontend/`)
-**What it does:** shows one placeholder page.
+**What it does:** seven pages that show which tenders to look at first, and why.
 
-**Why it exists:** it proves that React, Tailwind and the tests work together before real pages arrive in Phase 6.
+**Why it exists:** a score alone is hard to trust. The pages put the reason next to every flag.
 
-**How to run it:** `npm run dev` inside `frontend/`, then open http://localhost:5173.
+**How to run it:** start the API, run `npm run dev` inside `frontend/`, then open http://localhost:5173.
 
-**Real example:** the page says that a flag means a tender is "worth a human look".
+**Files to know**
+- `src/App.tsx` lists the pages and their addresses.
+- `src/pages/` has one file per page.
+- `src/lib/api.ts` sends every request and describes the answers.
+- `src/lib/format.ts` writes numbers the Indian way and says "not recorded" for missing values.
+- `src/components/Data.tsx` shows loading, an error with a retry button, or the data.
+- `src/features/tenders/ReviewForm.tsx` lets an analyst review a flag.
+- `e2e/app.spec.ts` tests the site in a real browser.
+
+**Real example:** choose "One bid received" on the search page. The address gets `rule=R1`, React Query sees a new key and asks the API, and the table changes. Send that address to a friend and they see the same list.
+
+**The look:** each reason is on a pale green sheet with a margin line, like the note sheets in Indian government files. Red marks only flags, always next to words.
 
 **Interview questions**
-- *Why Vite?* It starts quickly and needs little configuration.
+- *Why keep filters in the address?* The view can be shared, and reload and the back button work.
+- *What does React Query do for you?* It loads, caches and retries. Without it, each page would need its own loading and error code.
+- *How did you make it accessible?* I use real buttons, links and labels. Tests go through the search with only a keyboard, and axe checks every page. Each chart has a table with the same numbers.
+- *What did those tests find?* A hidden chart still took the keyboard focus. A page with one missing field went blank, so now an error screen keeps the menu usable.
+- *How do you keep the first visit fast?* Each page is downloaded only when it is opened. The chart library comes only with pages that have charts.
+- *Why no component library?* I removed one. It added 180 packages, and I used one button.
 - *What does the proxy in `vite.config.ts` do?* In development it sends `/api` requests to the backend on port 4000.
 
 ## ML package (`ml/`)

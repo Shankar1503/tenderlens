@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 5. Boxes marked "planned" do not exist yet.
+Status: Phase 6. Everything shown here exists. It is not deployed yet.
 
 ## System
 ```mermaid
@@ -82,6 +82,23 @@ All paths start with `/api/v1`. Full documentation is at `/api/v1/docs`, built f
 
 Errors are always `{ "error": { "code", "message" } }`.
 
+## Website
+| Address | Page |
+|---|---|
+| `/` | Overview: what to look at first, totals and trends |
+| `/tenders` | Search, filter, sort and download |
+| `/tenders/{source}/{id}` | One tender: reasons, score, facts, reviews |
+| `/buyers` | Buyers, and one buyer next to the average |
+| `/suppliers` | Supplier shares per office, Himachal Pradesh only |
+| `/predict` | Estimate for a new tender |
+| `/methodology` | How it works, with the measured results |
+
+`/sign-in` is for analysts.
+
+- `src/pages/` has one file per page, `src/features/` the parts of one topic, `src/components/` the shared parts, and `src/lib/` the API client, formats and names.
+- The state, filters, order and page number are in the address, so a view can be shared and the back button works.
+- The methodology page reads its numbers from `docs/model-results.json` and `docs/score-results.json`, so they cannot differ from the measured ones.
+
 ## ML pipeline
 Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB), `analysis/` (SQL), `rules/` (flags and buyer rates). `features/publication.py` (features known at publication), `models/` (training, predictions, anomalies, similar titles), `evaluate/` (metrics and SHAP values), `rules/score.py` (priority score), `models/export.py` (the model as plain data), `ingest/results.py` (results for MongoDB). Results: `docs/model-card.md`.
 
@@ -111,6 +128,10 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 | Accounts created by a command | Only the owner should add analysts | Public sign-up |
 | Title search checks each word | Easy to explain, and finds parts of words | MongoDB text index |
 | Summaries kept in memory until the next load | The data changes only when the pipeline runs | Recalculating on every visit |
+| Plain HTML controls | They work by keyboard and on phones without extra code | shadcn/ui, which added 180 packages for one button |
+| Sorting and paging on the server | The browser never holds 39,409 rows | TanStack Table, which sorts in the browser |
+| Supplier network drawn as plain SVG | Two columns and curved lines need no layout engine | D3 or a graph library |
+| Browser tests use the built site and a small made-up database | Close to what visitors get, and the real data is safe | Testing against real data |
 | `ml/src/tenderlens_ml/` | Tests run against the installed package, not loose folders | Top-level `ml/ingest/` |
 | Python 3.14 | Signed build already installed, and Smart App Control allows it | uv's Python 3.12, which is unsigned and blocked |
 | TypeScript 6.0 | `typescript-eslint` does not support 7 yet | TypeScript 7 |
@@ -118,6 +139,6 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 ## Dependencies
 **Backend:** `express` (HTTP), `mongoose` (MongoDB models), `zod` (validates settings and input), `helmet` (security headers), `cors` (lets the frontend's address call the API), `express-rate-limit` (slows password guessing and heavy use), `swagger-ui-express` (API documentation page). Passwords use `scrypt` from Node itself. Dev: `tsx` (runs TypeScript), `vitest` and `supertest` (tests), `vite` (needed by Vitest), `eslint`, `typescript-eslint`, `prettier`.
 
-**Frontend:** `react`, `react-dom`, `tailwindcss`, `vite`. Added by shadcn/ui: `shadcn` (base styles), `@base-ui/react` (accessible primitives), `class-variance-authority` and `cn` (class names), `lucide-react` (icons), `tw-animate-css` (animations), `@fontsource-variable/geist` (font). Dev: `vitest`, `jsdom` and Testing Library (tests), ESLint with the React hooks rules, `prettier`.
+**Frontend:** `react`, `react-dom` (pages), `react-router` (addresses), `@tanstack/react-query` (loads and caches API answers), `recharts` (charts), `lucide-react` (icons), `@fontsource-variable/anek-latin` (font, served by the site itself), `tailwindcss` (styles), `vite` (build). Dev: `vitest`, `jsdom` and Testing Library (component tests), `@playwright/test` (browser tests), `@axe-core/playwright` (accessibility checks), ESLint with the React hooks rules, `prettier`.
 
 **ML:** `pandas` (tables), `pandera` (checks on cleaned data), `pymongo` (writes to MongoDB), `duckdb` (SQL on tables in memory), `scikit-learn` (preparation, logistic regression, Isolation Forest, TF-IDF, metrics), `lightgbm` (boosted trees), `mlflow-skinny` (a log of each training run). Dev: `pandas-stubs` (types for pandas), `ruff` (lint, format), `mypy` (types), `pytest` (tests), `pre-commit` and `pre-commit-hooks` (checks before each commit).

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 6 (Frontend). Phases 0 to 5 are done, except for the title comparison, which waits for labels.
+**Current phase:** 7 (Hardening and deployment). Phases 0 to 6 are done, except for the title comparison, which waits for labels.
 
 ## Done
 - 2026-12-26: Phase 0. Skeletons, docs, commit hooks and CI. CI passed.
@@ -10,9 +10,10 @@
 - 2026-12-26: Phase 4. Single-bid model (weak: test ROC-AUC 0.61), anomaly model, TF-IDF similar titles, priority score, `docs/model-card.md`. The test year has been used and must not be used for tuning.
 - 2026-12-26: Phase 5 code. API for tenders, buyers, suppliers, overview and predictions, sign-in, reviews and OpenAPI documentation. Node and Python predictions agree on 3,000 real tenders.
 - 2026-12-28: Phases 2 and 5 finished on MongoDB Atlas. The full data was loaded twice with identical results. Tender lists answer in under 160 ms.
+- 2026-12-28: Phase 6. Seven pages and a sign-in page on the full data, checked at desktop and phone width and by keyboard. Browser tests cover overview, search, tender and review.
 
 ## Next 3 tasks
-1. Phase 6: the seven pages of the frontend.
+1. Phase 7: Docker, security review and deployment. The owner approves accounts and deployment first.
 2. Owner fills the `similar` column (1 or 0) in `data/labels/title_pairs.csv`, and reviews `data/processed/anomaly_top50.csv`.
 3. Owner changes the Atlas password before deployment, and gives the website's user only the rights it needs.
 
@@ -28,9 +29,10 @@
 - 2026-12-26: R5 is disabled, because no official threshold could be verified.
 - 2026-12-26: the bidding window is not a model feature, because it contains later deadline changes. The single-bid probability stays out of the priority score.
 - 2026-12-26: the model runs in Node from exported data, so there is no Python server. Month values are exported, because the trees split on their last digit.
-- Later: Playwright in Phase 6, Docker Compose when MongoDB is first needed.
+- 2026-12-28: the shadcn/ui packages were removed, because plain HTML controls were enough.
+- Later: Docker Compose in Phase 7.
 
 ## Last test results (2026-12-28, local, Windows)
 - ML: Ruff and mypy pass. 43 tests passed, 3 of them on Atlas. `test_metrics`, `test_models` and `test_results` are blocked here and run in CI.
-- Backend: lint, types and build pass. All 36 tests passed, 15 of them on Atlas.
-- Frontend: unchanged since Phase 0, when 1 test passed.
+- Backend: lint and types pass. 21 tests passed. The 15 database tests were not rerun here after their test data moved to `tests/seed.ts`; they run in CI.
+- Frontend: lint, types and build pass. 9 component tests and 24 browser tests passed, 12 each at desktop and phone width. axe found no accessibility problems on any page.

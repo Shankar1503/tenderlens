@@ -4,7 +4,7 @@ TenderLens will help journalists, auditors and procurement analysts decide which
 
 A flag means "worth a human look". It is not evidence of wrongdoing.
 
-**Status:** Phase 5, API. The API runs on the full data. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
+**Status:** Phase 6, website. All seven pages run on the full data on a local machine. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
 
 ## Setup
 You need Node.js 24 and [uv](https://docs.astral.sh/uv/). MongoDB is needed to run the API, but not for the default tests.
@@ -18,7 +18,6 @@ npm test
 cd frontend
 npm ci
 npm test
-npm run dev
 ```
 ```sh
 cd ml
@@ -57,6 +56,10 @@ npm run create-analyst -- YOUR_USERNAME
 npm run dev
 ```
 The first command asks for a password and creates an account that can review flags. The API documentation is then at http://localhost:4000/api/v1/docs.
+
+To open the website, keep the API running and run `npm run dev` in `frontend/`. It is then at http://localhost:5173.
+
+To run the browser tests, use `npm run e2e` in `frontend/`. They need `MONGODB_URI` or `MONGODB_TEST_URI`, and Google Chrome. They use a separate database, `tenderlens_e2e_test`, and never touch the real one.
 
 To turn on the commit checks, run this from the root:
 ```sh
