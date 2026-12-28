@@ -85,8 +85,12 @@ def by_group(data: pd.DataFrame, p: Array, column: str) -> dict[str, Any]:
 
 
 def git_commit() -> str:
+    """The current commit, or "unknown" where Git is missing, as in the Docker image."""
     command = ["git", "rev-parse", "--short", "HEAD"]
-    return subprocess.run(command, capture_output=True, text=True, check=True).stdout.strip()
+    try:
+        return subprocess.run(command, capture_output=True, text=True, check=True).stdout.strip()
+    except OSError, subprocess.CalledProcessError:
+        return "unknown"
 
 
 def log_run(report: dict[str, Any], final: bool) -> None:

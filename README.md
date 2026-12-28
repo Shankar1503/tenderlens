@@ -101,4 +101,4 @@ ODbL is a share-alike licence: a public database derived from the Assam data may
 - Himachal Pradesh has no list of losing bidders, and 88% of its tender values have no currency.
 - The two states are analysed separately and never compared as one market.
 
-More: [Architecture](Architecture.md), [guided tour](walkaround.md), [progress](Progress.md).
+More: [Architecture](Architecture.md), [deployment](docs/deployment.md), [guided tour](walkaround.md), [progress](Progress.md).

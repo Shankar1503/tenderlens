@@ -18,7 +18,14 @@ jobs:
       - uses: actions/checkout@v7
       - run: docker compose up --build --detach app
       - run: curl --fail --silent --retry 20 --retry-delay 3 --retry-all-errors localhost:4000/api/v1/health
-      - run: docker compose run --rm pipeline
+      - name: Run the pipeline
+        shell: bash
+        run: |
+          docker compose run --rm pipeline 2>&1 | tee pipeline.log || {
+            text=$(tail -c 1500 pipeline.log)
+            echo "::error::${text//$'\n'/%0A}"
+            exit 1
+          }
       - name: Check the site and the numbers in the documentation
         run: |
           curl --fail --silent localhost:4000/tenders | grep '<title>TenderLens</title>'

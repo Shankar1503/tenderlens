@@ -1,0 +1,14 @@
+# Settings for Render, which reads this file when you create a "Blueprint".
+services:
+  - type: web
+    name: tenderlens
+    runtime: docker
+    plan: free
+    region: singapore # the nearest region to India
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: checksPass # only after GitHub's checks pass
+    envVars:
+      - key: MONGODB_URI
+        sync: false # typed into Render's page, never saved here
+      - key: TRUST_PROXY
+        value: 1
