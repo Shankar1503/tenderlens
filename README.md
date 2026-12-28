@@ -1,12 +1,33 @@
 # TenderLens
 
-TenderLens will help journalists, auditors and procurement analysts decide which Indian government tenders to look at first. It points out unusual patterns and explains each one in plain English.
+TenderLens helps journalists, auditors and procurement analysts decide which Indian government tenders to look at first. It compares 43,200 past tenders from Assam and Himachal Pradesh, points out unusual patterns and explains each one in plain English.
 
 A flag means "worth a human look". It is not evidence of wrongdoing.
 
-**Status:** Phase 6, website. All seven pages run on the full data on a local machine. See the [data report](docs/data-report.md), the [analysis](docs/analysis.md) and the [model card](docs/model-card.md). There is no live site yet.
+![The overview: 9,148 of 39,409 Assam tenders are worth a human look, with the reasons for the first ones](docs/images/overview.png)
 
-## Setup
+| One tender, with its reasons and score | One buyer next to the average |
+|---|---|
+| ![Tender page](docs/images/tender.png) | ![Buyer page](docs/images/buyer.png) |
+
+**Status:** Phase 7, release. The website runs on the full data. It is not online yet. Read the [analysis](docs/analysis.md), the [model card](docs/model-card.md) or the [data report](docs/data-report.md).
+
+## Start everything with Docker
+You need [Docker](https://docs.docker.com/get-started/get-docker/) with Compose. Run these in the project folder:
+
+```sh
+docker compose up --build --detach app
+docker compose run --rm pipeline
+```
+The first command starts the database and the website. The second downloads the public data (89 MB on disk), calculates the flags, models and scores, and loads them. Then open http://localhost:4000.
+
+To add an analyst who can review flags:
+```sh
+docker compose exec app node dist/scripts/create-analyst.js YOUR_USERNAME
+```
+To stop, run `docker compose down`. Add `--volumes` to delete the database too.
+
+## Set up for development
 You need Node.js 24 and [uv](https://docs.astral.sh/uv/). MongoDB is needed to run the API, but not for the default tests.
 
 ```sh

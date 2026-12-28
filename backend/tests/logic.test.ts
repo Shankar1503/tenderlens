@@ -155,7 +155,7 @@ describe('API documentation', () => {
           ? Object.keys(layer.route.methods).map((method) => `${method} ${layer.route!.path}`)
           : collect(layer.handle.stack ?? []),
       );
-    const app = createApp({ corsOrigin: 'http://localhost:5173' });
+    const app = createApp();
     const real = collect((app.router as Router).stack as unknown as Layer[])
       .filter((route) => !route.includes('openapi.json'))
       .map((route) => route.replace(/:(\w+)/g, '{$1}'));

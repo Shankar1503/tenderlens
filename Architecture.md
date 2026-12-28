@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 6. Everything shown here exists. It is not deployed yet.
+Status: Phase 7. Everything shown here exists. It is not deployed yet.
 
 ## System
 ```mermaid
@@ -99,6 +99,27 @@ Errors are always `{ "error": { "code", "message" } }`.
 - The state, filters, order and page number are in the address, so a view can be shared and the back button works.
 - The methodology page reads its numbers from `docs/model-results.json` and `docs/score-results.json`, so they cannot differ from the measured ones.
 
+## Release
+One image (`Dockerfile`) holds the built website and the API, so visitors use one address. `ml/Dockerfile` holds the pipeline. `docker-compose.yml` runs both with MongoDB. `.github/workflows/docker.yml` follows the README on a clean machine, loads all the data and checks the numbers.
+
+The site needs little memory: 291 MB at most while 8 visitors downloaded the full CSV at once (2026-12-28, development laptop, Node limited to 256 MB of heap).
+
+## Security
+| Risk | Protection |
+|---|---|
+| Stolen passwords | scrypt hashes with a salt, and 10 sign-in attempts per 15 minutes from one address |
+| Stolen sessions | Cookie that scripts cannot read, HTTPS only in production, 12 hours. The database holds only a hash |
+| Requests from other sites | `SameSite` cookie, JSON bodies only, and no cross-site access to the API |
+| Injected queries or scripts | Zod checks every input, search text is escaped, React escapes output, and a content security policy blocks foreign scripts |
+| Formulas in the CSV | An apostrophe before risky text |
+| Overload | 300 requests a minute from one address, fewer for downloads and predictions, and bodies up to 100 kB |
+| Leaked secrets | Settings come from the environment, a hook looks for private keys, and only listed files can enter an image |
+| Leaked error details | Visitors see a short message. Details stay in the server log |
+| A break-in to the site | The process is not root. Its database user should only read and write `tenderlens` |
+| Private persons | Officials' names are not loaded. `robots.txt` asks search engines to skip supplier names |
+
+Limits: the counters live in memory, so a restart resets them. There is no two-step sign-in. `TRUST_PROXY` must match the number of proxies of the host, or visitors share one limit.
+
 ## ML pipeline
 Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` and `ingest/hp_health.py` (readers), `validate/profile.py` (measurements), `validate/clean.py` and `validate/schemas.py` (cleaning and checks), `ingest/load.py` (MongoDB), `analysis/` (SQL), `rules/` (flags and buyer rates). `features/publication.py` (features known at publication), `models/` (training, predictions, anomalies, similar titles), `evaluate/` (metrics and SHAP values), `rules/score.py` (priority score), `models/export.py` (the model as plain data), `ingest/results.py` (results for MongoDB). Results: `docs/model-card.md`.
 
@@ -132,12 +153,14 @@ Built so far: `ingest/download.py` (raw files and manifest), `ingest/assam.py` a
 | Sorting and paging on the server | The browser never holds 39,409 rows | TanStack Table, which sorts in the browser |
 | Supplier network drawn as plain SVG | Two columns and curved lines need no layout engine | D3 or a graph library |
 | Browser tests use the built site and a small made-up database | Close to what visitors get, and the real data is safe | Testing against real data |
+| Website and API in one image | One address, so no cross-site access is needed, and one free service is enough | Two services with CORS |
+| Migrations run as their own step | The website's database user needs no right to change collections | Migrating on every start |
 | `ml/src/tenderlens_ml/` | Tests run against the installed package, not loose folders | Top-level `ml/ingest/` |
 | Python 3.14 | Signed build already installed, and Smart App Control allows it | uv's Python 3.12, which is unsigned and blocked |
 | TypeScript 6.0 | `typescript-eslint` does not support 7 yet | TypeScript 7 |
 
 ## Dependencies
-**Backend:** `express` (HTTP), `mongoose` (MongoDB models), `zod` (validates settings and input), `helmet` (security headers), `cors` (lets the frontend's address call the API), `express-rate-limit` (slows password guessing and heavy use), `swagger-ui-express` (API documentation page). Passwords use `scrypt` from Node itself. Dev: `tsx` (runs TypeScript), `vitest` and `supertest` (tests), `vite` (needed by Vitest), `eslint`, `typescript-eslint`, `prettier`.
+**Backend:** `express` (HTTP), `mongoose` (MongoDB models), `zod` (validates settings and input), `helmet` (security headers), `compression` (smaller downloads: the CSV shrinks from 9.0 MB to 1.5 MB), `express-rate-limit` (slows password guessing and heavy use), `swagger-ui-express` (API documentation page). Passwords use `scrypt` from Node itself. Dev: `tsx` (runs TypeScript), `vitest` and `supertest` (tests), `vite` (needed by Vitest), `eslint`, `typescript-eslint`, `prettier`.
 
 **Frontend:** `react`, `react-dom` (pages), `react-router` (addresses), `@tanstack/react-query` (loads and caches API answers), `recharts` (charts), `lucide-react` (icons), `@fontsource-variable/anek-latin` (font, served by the site itself), `tailwindcss` (styles), `vite` (build). Dev: `vitest`, `jsdom` and Testing Library (component tests), `@playwright/test` (browser tests), `@axe-core/playwright` (accessibility checks), ESLint with the React hooks rules, `prettier`.
 

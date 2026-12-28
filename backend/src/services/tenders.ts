@@ -99,13 +99,24 @@ export function csvCell(value: unknown): string {
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-/** Yields one line at a time, so a large export never sits in memory. */
+const EXPORT_BLOCK = 500;
+
+/** Yields blocks of rows, so a large export never sits in memory. */
 export async function* exportTenders(query: TenderFilters): AsyncGenerator<string> {
   yield `\uFEFF${CSV_COLUMNS.map((name) => (name === '_id' ? 'tender_id' : name)).join(',')}\r\n`;
   const cursor = tenders(query.source)
     .find(buildFilter(query), { projection: LIST_FIELDS })
-    .sort(sortBy(query));
+    .sort(sortBy(query))
+    .batchSize(EXPORT_BLOCK);
+  let lines = '';
+  let rows = 0;
   for await (const row of cursor) {
-    yield `${CSV_COLUMNS.map((name) => csvCell(row[name])).join(',')}\r\n`;
+    lines += `${CSV_COLUMNS.map((name) => csvCell(row[name])).join(',')}\r\n`;
+    rows += 1;
+    if (rows % EXPORT_BLOCK === 0) {
+      yield lines;
+      lines = '';
+    }
   }
+  if (lines) yield lines;
 }

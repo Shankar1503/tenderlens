@@ -1,0 +1,29 @@
+# Follows the README like a new user: build, load all the data, open the site.
+name: Fresh start with Docker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['**/Dockerfile', docker-compose.yml, .dockerignore, 'ml/**', 'backend/src/**', .github/workflows/docker.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach app
+      - run: curl --fail --silent --retry 20 --retry-delay 3 --retry-all-errors localhost:4000/api/v1/health
+      - run: docker compose run --rm pipeline
+      - name: Check the site and the numbers in the documentation
+        run: |
+          curl --fail --silent localhost:4000/tenders | grep '<title>TenderLens</title>'
+          curl --fail --silent 'localhost:4000/api/v1/overview?source=assam' > overview.json
+          jq '{tenders, flagged, single_bid}' overview.json
+          jq --exit-status '.tenders == 39409 and .flagged.count == 9148' overview.json
+      - if: failure()
+        run: docker compose logs --tail 100

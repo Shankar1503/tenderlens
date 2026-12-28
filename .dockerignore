@@ -1,0 +1,19 @@
+# Only listed files reach an image, so secrets and data cannot slip in.
+*
+!backend
+!frontend
+!ml/src
+!ml/run_all.sh
+!ml/pyproject.toml
+!ml/uv.lock
+!ml/README.md
+!ml/Dockerfile
+!data/manifest.json
+!docs/model-results.json
+!docs/score-results.json
+**/node_modules
+**/dist
+**/__pycache__
+**/.env*
+**/test-results
+**/playwright-report

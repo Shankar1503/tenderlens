@@ -5,7 +5,10 @@ const schema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   // Must name the database, because Mongoose would otherwise silently use "test".
   MONGODB_URI: z.string().regex(/^mongodb(\+srv)?:\/\/[^/]+\/[^/?]+/),
-  CORS_ORIGIN: z.url().default('http://localhost:5173'),
+  // How many proxies stand in front of the server. Without this, all visitors look like one.
+  TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  // Folder with the built website. Empty in development, where Vite serves the website.
+  WEB_DIR: z.string().optional(),
 });
 
 export type Config = z.infer<typeof schema>;

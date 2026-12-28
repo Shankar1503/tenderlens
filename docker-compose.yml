@@ -1,0 +1,42 @@
+# docker compose up --build            starts the site on http://localhost:4000
+# docker compose run --rm pipeline     downloads the data, calculates and loads everything
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    build: &app .
+    image: tenderlens-app
+    command: ["node", "dist/db/migrate.js"]
+    environment: &database
+      MONGODB_URI: mongodb://mongo:27017/tenderlens
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  app:
+    build: *app
+    image: tenderlens-app
+    environment:
+      <<: *database
+      NODE_ENV: development # plain HTTP on this computer
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  pipeline:
+    profiles: [data]
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+    environment: *database
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  mongo:

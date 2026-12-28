@@ -1,0 +1,4 @@
+# Supplier names can be names of private persons, so search engines should skip them.
+User-agent: *
+Disallow: /api/
+Disallow: /suppliers

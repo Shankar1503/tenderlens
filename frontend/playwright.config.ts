@@ -9,7 +9,7 @@ export default defineConfig({
   forbidOnly: inCi,
   fullyParallel: true,
   workers: 3,
-  use: { baseURL: 'http://localhost:5174', actionTimeout: 5_000, trace: 'retain-on-failure' },
+  use: { baseURL: 'http://localhost:4100', actionTimeout: 5_000, trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], ...browser } },
     {
@@ -19,16 +19,9 @@ export default defineConfig({
       use: { ...devices['Pixel 7'], viewport: { width: 375, height: 812 }, ...browser },
     },
   ],
-  webServer: [
-    {
-      command: 'npm run e2e-server --prefix ../backend',
-      url: 'http://localhost:4100/api/v1/filters?source=assam',
-      timeout: 60_000,
-    },
-    {
-      command: 'npm run build && npm run preview -- --port 5174 --strictPort',
-      url: 'http://localhost:5174',
-      env: { API_URL: 'http://localhost:4100' },
-    },
-  ],
+  webServer: {
+    command: 'npm run build && npm run e2e-server --prefix ../backend',
+    url: 'http://localhost:4100/api/v1/health',
+    timeout: 60_000,
+  },
 });

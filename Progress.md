@@ -11,13 +11,15 @@
 - 2026-12-26: Phase 5 code. API for tenders, buyers, suppliers, overview and predictions, sign-in, reviews and OpenAPI documentation. Node and Python predictions agree on 3,000 real tenders.
 - 2026-12-28: Phases 2 and 5 finished on MongoDB Atlas. The full data was loaded twice with identical results. Tender lists answer in under 160 ms.
 - 2026-12-28: Phase 6. Seven pages and a sign-in page on the full data, checked at desktop and phone width and by keyboard. Browser tests cover overview, search, tender and review.
+- 2026-12-28: Phase 7, first part. Docker files, one server for website and API, security review with fixes, README with screenshots.
 
 ## Next 3 tasks
-1. Phase 7: Docker, security review and deployment. The owner approves accounts and deployment first.
+1. Push, and check that the Docker workflow passes on GitHub. Then deploy, once the owner has chosen a host.
 2. Owner fills the `similar` column (1 or 0) in `data/labels/title_pairs.csv`, and reviews `data/processed/anomaly_top50.csv`.
 3. Owner changes the Atlas password before deployment, and gives the website's user only the rights it needs.
 
 ## Blockers
+- **The Docker files have not been run yet.** Docker is not installed on this machine, so GitHub Actions has to test them.
 - **scikit-learn no longer runs on this Windows machine.** Smart App Control started to block it on 2026-12-28. Training and 3 ML test files need Linux (CI, WSL or Docker). Loading data and the API are not affected.
 - **The sentence-transformer needs Linux and the labels.** Smart App Control also blocks PyTorch.
 
@@ -30,9 +32,9 @@
 - 2026-12-26: the bidding window is not a model feature, because it contains later deadline changes. The single-bid probability stays out of the priority score.
 - 2026-12-26: the model runs in Node from exported data, so there is no Python server. Month values are exported, because the trees split on their last digit.
 - 2026-12-28: the shadcn/ui packages were removed, because plain HTML controls were enough.
-- Later: Docker Compose in Phase 7.
+- 2026-12-28: the API serves the website, so CORS was removed.
 
 ## Last test results (2026-12-28, local, Windows)
 - ML: Ruff and mypy pass. 43 tests passed, 3 of them on Atlas. `test_metrics`, `test_models` and `test_results` are blocked here and run in CI.
-- Backend: lint and types pass. 21 tests passed. The 15 database tests were not rerun here after their test data moved to `tests/seed.ts`; they run in CI.
-- Frontend: lint, types and build pass. 9 component tests and 24 browser tests passed, 12 each at desktop and phone width. axe found no accessibility problems on any page.
+- Backend: lint, types and build pass. 24 tests passed. The 15 database tests run in CI, where they last passed for `0bea940`.
+- Frontend: lint, types and build pass. 9 component tests passed in Phase 6. 24 browser tests passed against the production setup, 12 each at desktop and phone width.

@@ -12,7 +12,7 @@ export default defineConfig({
     },
   },
   server: {
-    proxy: { '/api': process.env.API_URL ?? 'http://localhost:4000' },
+    proxy: { '/api': 'http://localhost:4000' },
     // The methodology page reads the measured results from docs/, so the numbers cannot differ.
     fs: { allow: ['.', '../docs'] },
   },

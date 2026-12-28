@@ -153,6 +153,17 @@ There are three parts. The **frontend** is what people see. The **backend** answ
 - *Why resample whole notices for the intervals?* Lots of one notice are alike. Treating them as independent would make the intervals too narrow.
 - *How do you judge an anomaly model without labels?* Only with a sanity check. I add extreme tenders and see whether it finds them: 52% in the top 5%, where chance gives 5%.
 
+## Release (`Dockerfile`, `docker-compose.yml`)
+**What it does:** starts the database, the website and the data pipeline with two commands.
+
+**Real example:** the first version of the CSV download used 553 MB when four people used it at once. A free host gives 512 MB. Now the server sends blocks of 500 rows and uses 291 MB for eight people.
+
+**Interview questions**
+- *Why one image for the website and the API?* They share one address, so the cookie is simple and other sites get no access.
+- *Why several stages in the Dockerfile?* The last stage holds only what runs. Build tools stay out, so the image is smaller and safer.
+- *What did your security review find?* Broken JSON gave a 500 error instead of 400. Most routes had no request limit. Behind a proxy, all visitors would have shared one sign-in limit.
+- *Why does the image not run as root?* If someone breaks into the process, they can do less.
+
 ## Checks
 **What they do:** pre-commit runs quick checks before each commit. GitHub Actions runs every check on a clean Linux machine, with a real MongoDB.
 

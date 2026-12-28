@@ -7,7 +7,7 @@ import { Session } from '../src/db/models.js';
 import { PASSWORD, seed } from './seed.js';
 
 const base = process.env.MONGODB_TEST_URI;
-const app = createApp({ corsOrigin: 'http://localhost:5173' });
+const app = createApp();
 const api = (path: string) => `/api/v1${path}`;
 
 describe.skipIf(!base)('API with data', () => {
@@ -54,6 +54,7 @@ describe.skipIf(!base)('API with data', () => {
       expect(res.status, query).toBe(400);
       expect(res.body.error.code).toBe('invalid_input');
     }
+    expect((await request(app).get(api('/tenders/assam/%E0%A4%A'))).status).toBe(400);
   });
 
   it('shows one tender with the similar tenders that exist', async () => {
@@ -183,7 +184,7 @@ describe.skipIf(!base)('API with data', () => {
   });
 
   it('slows down password guessing', async () => {
-    const fresh = createApp({ corsOrigin: 'http://localhost:5173' });
+    const fresh = createApp();
     const attempt = () =>
       request(fresh).post(api('/auth/login')).send({ username: 'analyst', password: 'x' });
     const statuses = (await Promise.all(Array.from({ length: 11 }, attempt))).map((r) => r.status);
