@@ -12,14 +12,14 @@
 - 2026-12-28: Phases 2 and 5 finished on MongoDB Atlas. The full data was loaded twice with identical results. Tender lists answer in under 160 ms.
 - 2026-12-28: Phase 6. Seven pages and a sign-in page on the full data, checked at desktop and phone width and by keyboard. Browser tests cover overview, search, tender and review.
 - 2026-12-28: Phase 7, first part. Docker files, one server for website and API, security review with fixes, README with screenshots.
+- 2026-12-28: a clean GitHub machine followed the README with Docker in 4 min 16 s, loaded all the data and got the same totals: 39,409 Assam tenders, 9,148 flagged.
 
 ## Next 3 tasks
-1. Push, and check that the Docker workflow passes on GitHub. Then deploy, once the owner has chosen a host.
+1. Go online: the owner creates a Render account and a database user with few rights, then follows `docs/deployment.md`.
 2. Owner fills the `similar` column (1 or 0) in `data/labels/title_pairs.csv`, and reviews `data/processed/anomaly_top50.csv`.
 3. Owner changes the Atlas password before deployment, and gives the website's user only the rights it needs.
 
 ## Blockers
-- **The Docker files have not been run yet.** Docker is not installed on this machine, so GitHub Actions has to test them.
 - **scikit-learn no longer runs on this Windows machine.** Smart App Control started to block it on 2026-12-28. Training and 3 ML test files need Linux (CI, WSL or Docker). Loading data and the API are not affected.
 - **The sentence-transformer needs Linux and the labels.** Smart App Control also blocks PyTorch.
 
@@ -36,5 +36,5 @@
 
 ## Last test results (2026-12-28, local, Windows)
 - ML: Ruff and mypy pass. 43 tests passed, 3 of them on Atlas. `test_metrics`, `test_models` and `test_results` are blocked here and run in CI.
-- Backend: lint, types and build pass. 24 tests passed. The 15 database tests run in CI, where they last passed for `0bea940`.
+- Backend: lint, types and build pass. 24 tests passed. The 15 database tests run in CI, where they last passed for `7dd1594`.
 - Frontend: lint, types and build pass. 9 component tests passed in Phase 6. 24 browser tests passed against the production setup, 12 each at desktop and phone width.
